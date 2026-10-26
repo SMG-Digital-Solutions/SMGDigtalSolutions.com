@@ -8,7 +8,8 @@ type BillingMode = 'monthly' | 'onetime';
 
 interface Plan {
   tier: string;
-  price: string;
+  /** Null means the scope varies too much for a floor number — shown as "Book a free audit" instead. See the Oct 16 Services, Pricing & Growth Plan: exact prices stay internal, the public site shows "Starting at" ranges or a free-audit CTA. */
+  price: string | null;
   suffix: string;
   summary: string;
   features: string[];
@@ -18,29 +19,27 @@ interface Plan {
 const monthlyPlans: Plan[] = [
   {
     tier: 'Starter Plan',
-    price: '$249',
+    price: '$199',
     suffix: '/month',
     summary: 'Low-upfront, fully managed website built to get your business online fast and looking sharp.',
     features: [
-      'Custom responsive website build',
-      'Speed & performance optimization',
-      'Foundational SEO setup',
-      'Basic analytics dashboard',
-      'QR code digital business card',
+      'Custom responsive website (up to 3 pages)',
+      'Hosting, SSL & security monitoring, managed for you',
+      'Daily backups + monthly performance report',
+      'Search Foundations (SEO, AEO & GEO basics)',
+      'QR code digital business card bonus',
     ],
   },
   {
     tier: 'Pro Plan',
-    price: '$499',
+    price: '$449',
     suffix: '/month',
-    summary: 'Everything in Starter, fully managed end-to-end with ongoing content support.',
+    summary: 'Everything in Starter, plus self-editing and Google Business Profile management.',
     features: [
-      'Everything in Starter',
-      'Domain registration',
-      'Managed cloud hosting',
-      'SSL & enterprise security',
-      'Google Business Profile management',
-      'Monthly content updates',
+      'Everything in Starter, up to 5 pages',
+      'Self-Edit Portal — edit your own text, photos & hours',
+      'Google Business Profile management (posts, photos, Q&A)',
+      'Monthly performance report',
     ],
     highlight: true,
   },
@@ -49,31 +48,39 @@ const monthlyPlans: Plan[] = [
 const onetimePlans: Plan[] = [
   {
     tier: 'Launchpad Build',
-    price: '$800',
+    price: '$1,200',
     suffix: 'one-time',
-    summary: 'A fast, high-converting 1-page landing page built to capture leads immediately.',
-    features: ['1-page landing page', 'Speed-optimized build', 'Basic SEO setup'],
+    summary: 'A fast, mobile-first 1-page custom website built to capture leads immediately.',
+    features: [
+      '1-page custom website, mobile-first',
+      'Contact or booking form',
+      'Search Foundations (SEO, AEO & GEO basics)',
+      'Speed optimization',
+      'Analytics & Search Console setup',
+      '1 revision round + 14 days of post-launch fixes',
+    ],
   },
   {
     tier: 'Core Suite Build',
-    price: '$1,800+',
+    price: null,
     suffix: 'one-time',
-    summary: 'A full multi-page website with custom UI polish and complete technical SEO.',
+    summary: 'A full multi-page website with custom design and complete technical SEO.',
     features: [
-      'Full multi-page website (3–5 pages)',
-      'Custom UI polish',
-      'Lead magnet integration',
-      'Interactive elements',
-      'Complete technical SEO',
+      'Up to 5 pages, custom design',
+      '1 lead magnet (free guide, quote request, or estimate)',
+      'Up to 2 interactive elements (cost calculator, before/after slider, or quiz)',
+      'Search Foundations + full technical SEO',
+      'Speed optimization & analytics',
+      '2 revision rounds, 30 days of post-launch fixes, training video',
     ],
     highlight: true,
   },
   {
     tier: 'Site Refresh & Performance Overhaul',
-    price: '$500–$1,200',
+    price: null,
     suffix: 'one-time',
     summary: 'For existing slow sites — a redesign and repair engineered for speed.',
-    features: ['UI/UX redesign', 'Speed optimization', 'Technical SEO repair'],
+    features: ['UI/UX redesign', 'Speed optimization', 'Technical SEO repair', 'Search Foundations added'],
   },
 ];
 
@@ -88,12 +95,19 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
     >
       <div className="mb-4">
         <h3 className="text-xl font-black tracking-tight text-[#0f172a] dark:text-[#F7F7F7]">{plan.tier}</h3>
-        <div className="mt-2 flex items-baseline gap-1.5">
-          <span className="text-2xl font-black text-[#008C9E] dark:text-[#4CAF50] md:text-[1.85rem]">
-            {plan.price}
-          </span>
-          <span className="text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">{plan.suffix}</span>
-        </div>
+        {plan.price ? (
+          <div className="mt-2 flex items-baseline gap-1.5">
+            <span className="text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">Starting at</span>
+            <span className="text-2xl font-black text-[#008C9E] dark:text-[#4CAF50] md:text-[1.85rem]">
+              {plan.price}
+            </span>
+            <span className="text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">{plan.suffix}</span>
+          </div>
+        ) : (
+          <p className="mt-2 text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">
+            Scope varies — book a free audit for a quote
+          </p>
+        )}
       </div>
       <p className="mb-6 text-sm leading-7 text-[#334155] dark:text-[#cbd5e1]">{plan.summary}</p>
       <p className="text-sm font-medium text-[#334155] dark:text-[#cbd5e1]">What&apos;s included</p>
@@ -109,14 +123,14 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
         type="button"
         onClick={() =>
           openBookingDrawer({
-            context: `${plan.tier} — ${plan.price} ${plan.suffix}`,
+            context: plan.price ? `${plan.tier} — Starting at ${plan.price} ${plan.suffix}` : `${plan.tier} — free audit`,
             summaryLines: plan.features,
           })
         }
         className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
         data-cta={`pricing-${plan.tier.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
       >
-        Get started
+        {plan.price ? 'Get started' : 'Book a free audit'}
       </button>
     </article>
   );
