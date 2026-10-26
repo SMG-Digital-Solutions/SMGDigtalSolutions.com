@@ -15,6 +15,7 @@ import Testimonials from '../components/Testimonials.astro';
 import ScrollRevealImmediate from '../components/ScrollRevealImmediate';
 import InlineSignupForm from '../components/InlineSignupForm';
 import HealthCheckTool from '../components/HealthCheckTool';
+import AuditOffers from '../components/AuditOffers';
 import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/Logo-Removed-Background.svg';
@@ -166,6 +167,23 @@ const clientLogos = [
           </div>
         </section>
       )}
+
+      <section id="audit-offers" class="shell py-8" aria-labelledby="audit-offers-heading">
+        <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Want a human to look?</p>
+            <h2 id="audit-offers-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7] sm:text-4xl">
+              Get a Real Fix List, Not Just a Score
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">
+              Small, fixed-price ways to get expert eyes on your site before you commit to a full build — every fee credited toward one if you book within 30 days.
+            </p>
+          </div>
+          <div class="mt-8">
+            <AuditOffers client:visible />
+          </div>
+        </div>
+      </section>
 
       {content.testimonials.length > 0 && <Testimonials testimonials={content.testimonials} />}
 
