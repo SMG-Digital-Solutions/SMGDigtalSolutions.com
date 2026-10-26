@@ -9,11 +9,14 @@ const GENERIC_ERROR_MESSAGE =
 
 interface ContactFormData {
   name: string;
+  business: string;
   email: string;
+  phone: string;
   message: string;
+  timing: string;
 }
 
-const EMPTY_FORM: ContactFormData = { name: '', email: '', message: '' };
+const EMPTY_FORM: ContactFormData = { name: '', business: '', email: '', phone: '', message: '', timing: 'Within a month' };
 
 /**
  * Primary "Contact us" form. Submits to the companion admin app's
@@ -40,7 +43,15 @@ export default function ContactForm() {
       await submitLead({
         name: formData.name,
         email: formData.email,
+        phone: formData.phone || undefined,
         message: formData.message,
+        // Business name and timing don't have their own Lead fields —
+        // packed into context the same way a selected pricing plan is
+        // (see BookingDrawer.tsx), rather than a schema/migration change
+        // that needs a database connection to apply.
+        context: [formData.business ? `Business: ${formData.business}` : null, `Timing: ${formData.timing}`]
+          .filter(Boolean)
+          .join('\n'),
         source: 'CONTACT_FORM',
       });
 
@@ -77,6 +88,15 @@ export default function ContactForm() {
             disabled={isSubmitting}
           />
           <FormField
+            label="Business"
+            name="business"
+            value={formData.business}
+            onChange={updateField('business')}
+            disabled={isSubmitting}
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField
             label="Email"
             name="email"
             type="email"
@@ -85,17 +105,38 @@ export default function ContactForm() {
             required
             disabled={isSubmitting}
           />
+          <FormField
+            label="Phone / WhatsApp"
+            name="phone"
+            type="tel"
+            value={formData.phone}
+            onChange={updateField('phone')}
+            disabled={isSubmitting}
+          />
         </div>
         <FormField
-          label="Message"
+          label="What do you need?"
           name="message"
           value={formData.message}
           onChange={updateField('message')}
           required
           disabled={isSubmitting}
           multiline
-          rows={5}
+          rows={4}
         />
+        <label className="block text-sm font-semibold text-[#121212] dark:text-[#F7F7F7]">
+          Rough timing
+          <select
+            name="timing"
+            value={formData.timing}
+            onChange={(event) => updateField('timing')(event.target.value)}
+            disabled={isSubmitting}
+            className="mt-2 w-full rounded-3xl border border-black/10 bg-white px-4 py-3 text-sm font-normal text-[#121212] outline-none transition focus:border-[#008C9E] focus:ring-2 focus:ring-[#008C9E]/20 disabled:opacity-50 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7]"
+          >
+            <option>Within a month</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
 
         {submitError && <FormErrorMessage message={submitError} />}
 
@@ -106,6 +147,11 @@ export default function ContactForm() {
         >
           {isSubmitting ? 'Sending...' : 'Send message'}
         </button>
+        <p className="text-center text-xs text-[#4b5563] dark:text-[#d5dde4]">
+          We reply within 1 business day — your details are never shared.
+          <br />
+          Mon–Fri, 9am–5pm Eastern
+        </p>
       </form>
 
       {showSuccess && (

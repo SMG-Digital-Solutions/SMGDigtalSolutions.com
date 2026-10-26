@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft } from '@phosphor-icons/react';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/Logo-Removed-Background.svg';
+
+const VALUES = [
+  { title: 'Speed', description: "Live in days, not months. Small businesses can't wait on agency timelines." },
+  { title: 'Clarity', description: 'Plain language, honest quotes, no jargon in the proposal or the invoice.' },
+  { title: 'Ownership', description: 'Your domain, your files, your site. Always.' },
+  { title: 'Results', description: "If it doesn't bring calls, bookings or sales, it was decoration." },
+];
+
+const WHO_WE_WORK_WITH = [
+  { title: 'Home services', description: 'Contractors and trades who need the phone to ring.' },
+  { title: 'Beauty & wellness', description: 'Salons, spas, studios and clinics that live on bookings.' },
+  { title: 'Local shops & restaurants', description: 'Businesses that need to be found and chosen fast.' },
+];
+---
+
+<Layout
+  title="About | SMG Digital Solutions"
+  description="SMG Digital Solutions builds fast, honest websites for small businesses — built by Safiya George, Founder & President."
+>
+  <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
+    <header class="w-full">
+      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary">
+        <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
+          <a href="/" class="flex items-center gap-4">
+            <div class="flex h-12 max-w-[190px] items-center">
+              <Image src={logo} alt="SMG Digital Solutions" width={180} height={48} class="h-full w-auto object-contain" />
+            </div>
+          </a>
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          >
+            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            Back to home
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="shell py-12 sm:py-16" aria-labelledby="about-heading">
+        <div class="mx-auto max-w-3xl rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">About</p>
+          <h1 id="about-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+            Customer service came first.
+          </h1>
+
+          <div class="mt-6 space-y-4 text-base leading-7 text-[#334155] dark:text-[#cbd5e1]">
+            <p>
+              Before I built websites, I spent years in retail and customer service, learning what people
+              actually need when they walk through a door. Then came freelance front-end development, and a
+              Web Development &amp; Design degree from Full Sail University.
+            </p>
+            <p>
+              That's the difference. I build sites the way your customers experience them, and I treat clients
+              the way good service treats customers: fast, clear, no runaround.
+            </p>
+            <p>
+              SMG Digital Solutions exists for one reason: small businesses shouldn't have a smaller presence
+              because they're smaller.
+            </p>
+            <p class="font-semibold text-[#121212] dark:text-[#F7F7F7]">— Safiya George, Founder &amp; President</p>
+          </div>
+
+          <div class="mt-10">
+            <h2 class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">What we stand for</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              {VALUES.map((value) => (
+                <div class="rounded-2xl border border-black/10 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5">
+                  <p class="font-black text-[#008C9E] dark:text-[#4CAF50]">{value.title}</p>
+                  <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{value.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <h2 class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Who we work with</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-3">
+              {WHO_WE_WORK_WITH.map((item) => (
+                <div class="rounded-2xl border border-black/10 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5">
+                  <p class="font-black text-[#121212] dark:text-[#F7F7F7]">{item.title}</p>
+                  <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-10 text-center">
+            <a
+              href="/#contact"
+              class="inline-flex items-center justify-center rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+            >
+              Let's talk about your site
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

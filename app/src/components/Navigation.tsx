@@ -11,6 +11,11 @@ const links = [
     ariaLabel: 'Scroll to top of page',
   },
   {
+    href: '/about',
+    label: 'About',
+    ariaLabel: 'Learn about SMG Digital Solutions',
+  },
+  {
     href: '/#services',
     label: 'Services',
     ariaLabel: 'Explore service offerings',
