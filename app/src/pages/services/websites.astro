@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft, CheckCircle } from '@phosphor-icons/react';
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import logo from '../../assets/Logo-Removed-Background.svg';
+
+const WHATS_INCLUDED = [
+  { title: 'Custom responsive design', description: "Built for your business, not a reused template — mobile-first from the start." },
+  { title: 'Search Foundations', description: 'SEO, AEO, and GEO basics on every page, so search engines and AI tools can both find and read your site.' },
+  { title: 'Speed optimization & analytics', description: 'Fast load times plus Google Analytics and Search Console set up and connected.' },
+  { title: 'Domain, hosting & SSL setup', description: 'Registered and secured in your name — you keep it even if you ever leave.' },
+  { title: 'A revision round + post-launch fix window', description: "You review before launch, and we're still fixing things for a window after." },
+  { title: 'Built to load fast on island connections', description: 'Tested for real-world speed, not just a lab score.' },
+];
+
+const HOW_IT_RUNS = [
+  { step: '1', title: 'Kickoff & deposit', description: '50% deposit to start, and a quick call to lock in pages, content, and timeline.' },
+  { step: '2', title: 'We build', description: "You get a live staging link to watch it come together — usually by day 2–3." },
+  { step: '3', title: 'Review & revise', description: 'You review the staging site and request changes within your plan’s revision round.' },
+  { step: '4', title: 'Launch', description: 'Balance due at launch. Your site goes live, and the post-launch fix window starts.' },
+];
+
+const FAQ = [
+  {
+    question: 'How long does a site take?',
+    answer: '7 days or less for most builds. You get a live preview link early so you can watch it come together.',
+  },
+  {
+    question: 'What do you need from me to start?',
+    answer: 'Your logo, photos, your copy (we can help shape it), and someone who can approve things quickly. Fast feedback keeps the 7-day timeline on track.',
+  },
+  {
+    question: 'Do I own my site?',
+    answer: "Yes. Your domain is registered in your name, and if you ever cancel, we hand over your site and files. You're never locked in.",
+  },
+  {
+    question: 'Can I edit it myself?',
+    answer: 'On Pro and Core Suite, yes — your Self-Edit Portal lets you update the everyday things without calling us.',
+  },
+  {
+    question: 'What are your payment terms?',
+    answer: 'One-time builds: 50% deposit to start, balance at launch. Monthly plans: billed monthly in advance, cancel anytime.',
+  },
+  {
+    question: 'What happens during hurricane season?',
+    answer: 'Your site is cloud-hosted, so it stays up even when the island loses power. If a storm knocks out your power during a build, your timeline pauses with no penalty.',
+  },
+];
+
+const PAIRS_WELL_WITH = [
+  { title: 'Brand Kit', description: 'Logo, colors, fonts, and a one-page brand guide.' },
+  { title: 'Local SEO & Google Business Profile', description: 'Get found on Google Maps and AI search tools.' },
+  { title: 'Website Copywriting', description: "AI-drafted copy for every page — you approve every word." },
+];
+---
+
+<Layout
+  title="Websites | SMG Digital Solutions"
+  description="Custom, speed-first websites live in 7 days or less — one-time builds or a managed monthly plan, your domain and files always in your name."
+>
+  <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
+    <header class="w-full">
+      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary">
+        <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
+          <a href="/" class="flex items-center gap-4">
+            <div class="flex h-12 max-w-[190px] items-center">
+              <Image src={logo} alt="SMG Digital Solutions" width={180} height={48} class="h-full w-auto object-contain" />
+            </div>
+          </a>
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          >
+            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            Back to home
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {/* 1. Label + outcome headline, 2. intro + two buttons */}
+      <section class="shell py-12 sm:py-16" aria-labelledby="websites-heading">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Websites</p>
+          <h1 id="websites-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7] sm:text-5xl">
+            Websites that turn visitors into calls.
+          </h1>
+          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">
+            A custom, speed-first website built around what your customers actually need to do — call, book, or
+            buy. Live in 7 days or less, no setup fee on a monthly plan.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/#contact"
+              class="inline-flex items-center justify-center rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+            >
+              Start a project
+            </a>
+            <a
+              href="/#projects"
+              class="inline-flex items-center justify-center rounded-full border border-[#121212]/20 px-6 py-3 text-sm font-semibold text-[#121212] transition hover:bg-[#121212]/5 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+            >
+              See the work
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. What's included */}
+      <section class="shell pb-12 sm:pb-16">
+        <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
+          <h2 class="text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">What's included</h2>
+          <div class="mt-6 divide-y divide-black/10 dark:divide-white/10">
+            {WHATS_INCLUDED.map((item) => (
+              <div class="flex gap-3 py-4 first:pt-0 last:pb-0">
+                <CheckCircle size={22} weight="fill" className="mt-0.5 shrink-0 text-[#008C9E] dark:text-[#4CAF50]" aria-hidden="true" />
+                <div>
+                  <p class="font-bold text-[#121212] dark:text-[#F7F7F7]">{item.title}</p>
+                  <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="mt-6 text-sm text-[#4b5563] dark:text-[#d5dde4]">
+            See exact pricing for one-time builds and monthly plans on the
+            <a href="/#packages" class="font-semibold text-[#008C9E] underline-offset-4 hover:underline dark:text-[#4CAF50]">Pricing page</a>.
+          </p>
+        </div>
+      </section>
+
+      {/* 5. Recent work — links to the real project gallery rather than fabricating case studies here */}
+      <section class="shell pb-12 sm:pb-16">
+        <div class="rounded-[2rem] bg-[#00416A] p-8 text-center text-white shadow-sm dark:bg-[#072938] sm:p-10">
+          <h2 class="text-2xl font-black tracking-tight">Recent work</h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/80">
+            See real builds in the project gallery on the homepage — each one with what we built and why.
+          </p>
+          <a
+            href="/#projects"
+            class="mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#00416A] transition hover:bg-white/90"
+          >
+            View the project gallery
+          </a>
+        </div>
+      </section>
+
+      {/* 6. How it runs — navy band, 4 steps */}
+      <section class="shell pb-12 sm:pb-16">
+        <div class="rounded-[2rem] bg-[#00416A] p-6 text-white shadow-sm dark:bg-[#072938] sm:p-10">
+          <h2 class="text-center text-2xl font-black tracking-tight">How it runs</h2>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_IT_RUNS.map((item) => (
+              <div>
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-sm font-black">
+                  {item.step}
+                </span>
+                <p class="mt-3 font-bold">{item.title}</p>
+                <p class="mt-1 text-sm leading-6 text-white/80">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Short FAQ */}
+      <section class="shell pb-12 sm:pb-16">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-center text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Questions about building with us</h2>
+          <div class="mt-6 space-y-3">
+            {FAQ.map((item) => (
+              <details class="group rounded-2xl border border-black/10 bg-white/80 px-5 py-4 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-[#121212] marker:content-none dark:text-[#F7F7F7]">
+                  {item.question}
+                  <span aria-hidden="true" class="shrink-0 text-xl font-normal text-[#008C9E] transition-transform duration-200 group-open:rotate-45 dark:text-[#4CAF50]">+</span>
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Pairs well with */}
+      <section class="shell pb-12 sm:pb-16">
+        <h2 class="text-center text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Pairs well with</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {PAIRS_WELL_WITH.map((item) => (
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5">
+              <p class="font-black text-[#121212] dark:text-[#F7F7F7]">{item.title}</p>
+              <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.description}</p>
+              <a href="/#contact" class="mt-3 inline-block text-sm font-semibold text-[#008C9E] underline-offset-4 hover:underline dark:text-[#4CAF50]">
+                Ask about this
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 9. Audit CTA */}
+      <section class="shell pb-16">
+        <div class="mx-auto max-w-2xl rounded-[2rem] border border-dashed border-[#008C9E]/40 bg-[#008C9E]/5 p-8 text-center dark:border-[#4CAF50]/40 dark:bg-[#4CAF50]/5">
+          <h2 class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Site not pulling its weight?</h2>
+          <p class="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
+            Send us the URL and the SMG Website Audit will tell you what's wrong before you spend anything.
+          </p>
+          <a
+            href="/#audit-offers"
+            class="mt-5 inline-flex items-center justify-center rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+          >
+            Get the SMG Website Audit
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
