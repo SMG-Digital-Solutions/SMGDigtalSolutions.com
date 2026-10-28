@@ -12,7 +12,7 @@ const CONVERSATION_ID_KEY = 'smg-chat-conversation-id';
 const VISITOR_EMAIL_KEY = 'smg-chat-visitor-email';
 const GREETING: ChatMessage = {
   role: 'ASSISTANT',
-  content: "Hi! I'm the SMG Digital Solutions assistant — ask me about our services, pricing, or process, or click \"Talk to a person\" any time.",
+  content: "Hi! I'm an AI assistant for SMG Digital Solutions — ask me about our services, pricing, or process, or click \"Talk to a person\" any time.",
 };
 const GENERIC_ERROR_MESSAGE = "Something went wrong sending that. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
 
@@ -158,7 +158,7 @@ export default function ChatWidget() {
               <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-[#008C9E] px-4 py-3 dark:border-white/10 dark:bg-[#1A2B3C]">
                 <div>
                   <p className="text-sm font-bold text-white">SMG Digital Solutions</p>
-                  <p className="text-xs text-white/80">Usually replies in a minute</p>
+                  <p className="text-xs text-white/80">AI assistant — usually replies in a minute</p>
                 </div>
                 <button
                   type="button"

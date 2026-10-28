@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import logo from '../assets/Logo-Removed-Background.svg';
+import ogImage from '../assets/SMGDitialSolutions-logo.png';
 import { THEME_STORAGE_KEY } from '../lib/theme';
 import { getSiteContent } from '../lib/content';
 import AnnouncementBanner from '../components/AnnouncementBanner.astro';
@@ -21,6 +22,11 @@ const { banners, signupForms } = await getSiteContent();
 // Astro.site (set in astro.config.mjs) + the current path — a static build
 // has no request context to infer the real origin from otherwise.
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// One site-wide social preview image (the brand mark — blue background,
+// palm tree, pixel accents) rather than a per-page screenshot, since the
+// site doesn't have per-page hero images available to generate one from.
+const ogImageUrl = new URL(ogImage.src, Astro.site).toString();
 
 // Only rendered when set (production, via netlify.toml) — local dev builds
 // stay untracked so test traffic never lands in the real GA4 property.
@@ -128,6 +134,14 @@ const organizationSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="canonical" href={canonicalUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <link rel="icon" type="image/svg+xml" href={logo.src} />
