@@ -16,9 +16,10 @@ export interface BookingDrawerPayload {
    */
   isDemoRequest?: boolean;
   /**
-   * Flags this submission as coming from the interactive quote calculator
-   * specifically (InteractiveQuoteCalculator.tsx's "Get this quote" button)
-   * — not the pricing plans' own "Get started" buttons, which open this
+   * Flags this submission as a built quote. Its only caller was the
+   * interactive quote calculator, removed from the site Nov 30 2026 (no
+   * public prices); kept so a future quote tool can reuse it. Not the
+   * pricing plans' own buttons, which open this
    * same drawer but with a different intent (a fixed plan tier, not a
    * built quote). Submits with source: 'QUOTE_REQUEST' instead of
    * 'BOOKING_DRAWER', which the admin's /api/leads route uses to opt the
@@ -50,7 +51,7 @@ const OPEN_EVENT = 'smg:open-booking-drawer';
  * Opens the singleton BookingDrawer (mounted once, near the root of the
  * page) from anywhere in the app. Decoupling "who opens the drawer" from
  * "the drawer itself" via a custom DOM event lets independent Astro islands
- * (PricingPlans, InteractiveQuoteCalculator, ...) trigger it without each
+ * (PricingPlans, AuditOffers, ...) trigger it without each
  * needing its own copy of the drawer or a shared React context that would
  * have to span separate hydration roots.
  */

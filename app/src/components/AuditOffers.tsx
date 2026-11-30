@@ -8,30 +8,17 @@ interface Offer {
   bestFor: string;
 }
 
-// Entry offers sized to pull in owners who aren't ready for a full build
-// yet — every fee here is credited toward a Launchpad/Core Suite build or
-// a Site Refresh if booked within 30 days (see the note below the grid).
-// The free automated audit tool above stays the free lead magnet; these
-// are the paid, human-reviewed step up from it, all under one named
-// product (SMG Website Audit) rather than three unrelated-sounding items.
+// Small paid entry offers for owners who aren't ready for a full build yet.
+// Every fee is credited toward a website build or refresh booked within 30
+// days (see the note below the grid). The written audit report and calls
+// are free (the instant audit tool above, and booking a call), so they are
+// deliberately not listed here as paid items.
 const OFFERS: Offer[] = [
-  {
-    name: 'SMG Website Audit — Report',
-    price: '$99',
-    description: 'A scored PDF with a ranked fix list — work through it yourself, at your own pace.',
-    bestFor: 'DIY owners',
-  },
   {
     name: 'SMG Website Audit — Video',
     price: '$149',
     description: 'A recorded walkthrough of your site plus a ranked fix list — no meeting to schedule.',
     bestFor: 'Busy owners',
-  },
-  {
-    name: 'SMG Website Audit — Live Call',
-    price: '$249',
-    description: 'A 30-minute live walkthrough, Q&A, and a fix list you leave the call with.',
-    bestFor: 'Owners who want to talk it through',
   },
   {
     name: 'Website Rescue Session',

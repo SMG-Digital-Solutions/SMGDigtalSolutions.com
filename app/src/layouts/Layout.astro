@@ -11,8 +11,8 @@ import CookieConsent from '../components/CookieConsent';
 import { COOKIE_CONSENT_STORAGE_KEY } from '../lib/consent';
 
 const {
-  title = 'SMG Digital Solutions | High-Converting Websites for Florida & USVI',
-  description = 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the U.S. Virgin Islands.',
+  title = 'SMG Digital Solutions | High-Converting Websites for Florida & the Caribbean',
+  description = 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the Caribbean.',
 } = Astro.props;
 
 // Fetched independently from any page-level content fetch (index.astro does
@@ -43,10 +43,10 @@ const organizationSchema = {
   name: 'SMG Digital Solutions',
   url: 'https://smgdigitalsolutions.com',
   logo: new URL(logo.src, Astro.site).toString(),
-  description: 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the U.S. Virgin Islands.',
+  description: 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the Caribbean.',
   telephone: '+1-407-270-1023',
   email: 'hello@smgdigitalsolutions.com',
-  areaServed: ['Florida', 'U.S. Virgin Islands'],
+  areaServed: ['Florida', 'Caribbean'],
   sameAs: [
     'https://www.instagram.com/smgdigital.solutions',
     'https://www.linkedin.com/company/smgdigitalsolutions/',

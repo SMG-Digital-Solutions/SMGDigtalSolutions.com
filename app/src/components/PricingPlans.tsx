@@ -8,9 +8,6 @@ type BillingMode = 'monthly' | 'onetime';
 
 interface Plan {
   tier: string;
-  /** Null means the scope varies too much for a floor number — shown as "Book a free audit" instead. See the Oct 16 Services, Pricing & Growth Plan: exact prices stay internal, the public site shows "Starting at" ranges or a free-audit CTA. */
-  price: string | null;
-  suffix: string;
   summary: string;
   features: string[];
   highlight?: boolean;
@@ -19,8 +16,6 @@ interface Plan {
 const monthlyPlans: Plan[] = [
   {
     tier: 'Starter Plan',
-    price: '$199',
-    suffix: '/month',
     summary: 'Low-upfront, fully managed website built to get your business online fast and looking sharp.',
     features: [
       'Custom responsive website (up to 3 pages)',
@@ -32,8 +27,6 @@ const monthlyPlans: Plan[] = [
   },
   {
     tier: 'Pro Plan',
-    price: '$449',
-    suffix: '/month',
     summary: 'Everything in Starter, plus self-editing and Google Business Profile management.',
     features: [
       'Everything in Starter, up to 5 pages',
@@ -48,8 +41,6 @@ const monthlyPlans: Plan[] = [
 const onetimePlans: Plan[] = [
   {
     tier: 'Launchpad Build',
-    price: '$1,200',
-    suffix: 'one-time',
     summary: 'A fast, mobile-first 1-page custom website built to capture leads immediately.',
     features: [
       '1-page custom website, mobile-first',
@@ -62,8 +53,6 @@ const onetimePlans: Plan[] = [
   },
   {
     tier: 'Core Suite Build',
-    price: null,
-    suffix: 'one-time',
     summary: 'A full multi-page website with custom design and complete technical SEO.',
     features: [
       'Up to 5 pages, custom design',
@@ -77,8 +66,6 @@ const onetimePlans: Plan[] = [
   },
   {
     tier: 'Site Refresh & Performance Overhaul',
-    price: null,
-    suffix: 'one-time',
     summary: 'For existing slow sites — a redesign and repair engineered for speed.',
     features: ['UI/UX redesign', 'Speed optimization', 'Technical SEO repair', 'Search Foundations added'],
   },
@@ -95,19 +82,8 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
     >
       <div className="mb-4">
         <h3 className="text-xl font-black tracking-tight text-[#0f172a] dark:text-[#F7F7F7]">{plan.tier}</h3>
-        {plan.price ? (
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">Starting at</span>
-            <span className="text-2xl font-black text-[#008C9E] dark:text-[#4CAF50] md:text-[1.85rem]">
-              {plan.price}
-            </span>
-            <span className="text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">{plan.suffix}</span>
-          </div>
-        ) : (
-          <p className="mt-2 text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">
-            Scope varies — book a free audit for a quote
-          </p>
-        )}
+        {/* No prices on the public site: every plan is quoted after a free audit. */}
+        <p className="mt-2 text-sm font-semibold text-[#4b5563] dark:text-[#d5dde4]">Book a free audit for a quote</p>
       </div>
       <p className="mb-6 text-sm leading-7 text-[#334155] dark:text-[#cbd5e1]">{plan.summary}</p>
       <p className="text-sm font-medium text-[#334155] dark:text-[#cbd5e1]">What&apos;s included</p>
@@ -123,14 +99,14 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
         type="button"
         onClick={() =>
           openBookingDrawer({
-            context: plan.price ? `${plan.tier} — Starting at ${plan.price} ${plan.suffix}` : `${plan.tier} — free audit`,
+            context: `${plan.tier} — free audit`,
             summaryLines: plan.features,
           })
         }
         className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
         data-cta={`pricing-${plan.tier.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
       >
-        {plan.price ? 'Get started' : 'Book a free audit'}
+        Book a free audit
       </button>
     </article>
   );
