@@ -6,7 +6,6 @@ interface Offer {
   price: string;
   description: string;
   bestFor: string;
-  recommended?: boolean;
 }
 
 // Entry offers sized to pull in owners who aren't ready for a full build
@@ -26,8 +25,7 @@ const OFFERS: Offer[] = [
     name: 'SMG Website Audit — Video',
     price: '$149',
     description: 'A recorded walkthrough of your site plus a ranked fix list — no meeting to schedule.',
-    bestFor: 'Busy owners — the most popular option',
-    recommended: true,
+    bestFor: 'Busy owners',
   },
   {
     name: 'SMG Website Audit — Live Call',
@@ -71,17 +69,8 @@ function OfferCard({ offer }: { offer: Offer }) {
       variants={cardVariants}
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={`flex h-full flex-col rounded-[1.5rem] p-6 ${
-        offer.recommended
-          ? 'bg-[#008C9E]/15 ring-1 ring-[#008C9E]/30 dark:bg-[#4CAF50]/15 dark:ring-[#4CAF50]/30'
-          : 'bg-white/65 dark:bg-[#122435]/75'
-      }`}
+      className="flex h-full flex-col rounded-[1.5rem] bg-white/65 p-6 dark:bg-[#122435]/75"
     >
-      {offer.recommended && (
-        <span className="mb-3 inline-flex w-fit items-center rounded-full bg-[#008C9E] px-3 py-1 text-xs font-semibold text-white dark:bg-[#4CAF50]">
-          Most popular
-        </span>
-      )}
       <h3 className="text-lg font-black tracking-tight text-[#0f172a] dark:text-[#F7F7F7]">{offer.name}</h3>
       <p className="mt-1 text-2xl font-black text-[#008C9E] dark:text-[#4CAF50]">{offer.price}</p>
       <p className="mt-3 flex-1 text-sm leading-6 text-[#334155] dark:text-[#cbd5e1]">{offer.description}</p>
