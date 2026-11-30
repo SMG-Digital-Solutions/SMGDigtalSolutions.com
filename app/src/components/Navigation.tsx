@@ -27,8 +27,8 @@ const links = [
   },
   {
     href: '/#packages',
-    label: 'Pricing',
-    ariaLabel: 'View pricing and packages',
+    label: 'Plans',
+    ariaLabel: 'View plans and packages',
   },
   {
     href: '/#contact',

@@ -8,24 +8,12 @@ interface Offer {
   bestFor: string;
 }
 
-// Small paid entry offers for owners who aren't ready for a full build yet.
-// Every fee is credited toward a website build or refresh booked within 30
-// days (see the note below the grid). The written audit report and calls
-// are free (the instant audit tool above, and booking a call), so they are
-// deliberately not listed here as paid items.
+// Two small fixed-price services for owners who aren't ready for a full
+// build yet. Each fee is credited toward a website build or refresh booked
+// within 30 days (see the note below the grid). Audits and calls are free
+// (the instant audit tool above, and booking a call), so no paid audit or
+// paid call is listed here.
 const OFFERS: Offer[] = [
-  {
-    name: 'SMG Website Audit — Video',
-    price: '$149',
-    description: 'A recorded walkthrough of your site plus a ranked fix list — no meeting to schedule.',
-    bestFor: 'Busy owners',
-  },
-  {
-    name: 'Website Rescue Session',
-    price: '$150',
-    description: 'A 45-minute live call fixing your top 3 issues in real time.',
-    bestFor: 'Sites that load slowly or just aren’t generating calls',
-  },
   {
     name: 'Google Profile Quick Fix',
     price: '$149',
@@ -90,15 +78,15 @@ export default function AuditOffers() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           variants={gridVariants}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2"
         >
           {OFFERS.map((offer) => (
             <OfferCard key={offer.name} offer={offer} />
           ))}
         </motion.div>
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-[#4b5563] dark:text-[#d5dde4]">
-          Every fee above is credited toward a website build or refresh booked within 30 days. Payment is due at
-          booking; reschedule once with 24 hours' notice, or the fee is forfeited for a no-show.
+          Both fees are credited toward a website build or refresh booked within 30 days. Payment is due at
+          booking.
         </p>
       </div>
     </MotionConfig>

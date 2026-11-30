@@ -27,10 +27,9 @@ const monthlyPlans: Plan[] = [
   },
   {
     tier: 'Pro Plan',
-    summary: 'Everything in Starter, plus self-editing and Google Business Profile management.',
+    summary: 'Everything in Starter, plus Google Business Profile management.',
     features: [
       'Everything in Starter, up to 5 pages',
-      'Self-Edit Portal — edit your own text, photos & hours',
       'Google Business Profile management (posts, photos, Q&A)',
       'Monthly performance report',
     ],

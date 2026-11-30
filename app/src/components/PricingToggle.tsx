@@ -21,7 +21,7 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
     <MotionConfig reducedMotion="user">
       <div
         role="tablist"
-        aria-label="Pricing type"
+        aria-label="Plan type"
         className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/70 p-1 backdrop-blur dark:border-white/10 dark:bg-[#122435]/70"
       >
         {options.map((option) => {
