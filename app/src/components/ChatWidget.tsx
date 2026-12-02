@@ -176,7 +176,7 @@ export default function ChatWidget() {
                     <p
                       className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${
                         entry.role === 'VISITOR'
-                          ? 'bg-[#008C9E] text-white dark:bg-[#4CAF50]'
+                          ? 'bg-[#008C9E] text-white dark:bg-[#4CAF50] dark:text-[#03253B]'
                           : 'bg-[#F7F7F7] text-[#121212] dark:bg-[#122238] dark:text-[#F7F7F7]'
                       }`}
                     >
@@ -209,7 +209,7 @@ export default function ChatWidget() {
                       <button
                         type="submit"
                         disabled={isSending}
-                        className="shrink-0 rounded-full bg-[#008C9E] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                        className="shrink-0 rounded-full bg-[#008C9E] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
                       >
                         Send
                       </button>
@@ -246,7 +246,7 @@ export default function ChatWidget() {
                   type="submit"
                   disabled={isSending || !input.trim()}
                   aria-label="Send message"
-                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#008C9E] p-2.5 text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#008C9E] p-2.5 text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
                 >
                   <PaperPlaneRight size={18} weight="bold" aria-hidden="true" />
                 </button>
@@ -260,7 +260,7 @@ export default function ChatWidget() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? 'Close chat' : 'Open chat'}
           aria-expanded={isOpen}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#008C9E] text-white shadow-xl transition hover:bg-[#006a73] hover:scale-105 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#008C9E] text-white shadow-xl transition hover:bg-[#006a73] hover:scale-105 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
         >
           {isOpen ? <X size={24} weight="bold" aria-hidden="true" /> : <ChatCircleDots size={26} weight="bold" aria-hidden="true" />}
         </button>

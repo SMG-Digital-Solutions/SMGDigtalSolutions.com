@@ -44,32 +44,46 @@ export default function CookieConsent() {
     setVisible(false);
   }
 
+  // Layout notes (fixes from testing on an Android phone at 360px):
+  // - Solid backgrounds only. The old dark-mode class used an opacity step
+  //   (`/97`) that Tailwind 3 doesn't generate, so dark mode kept the white
+  //   background under light-gray text (about 1.4:1 contrast).
+  // - Bottom padding adds env(safe-area-inset-bottom), so the buttons clear
+  //   the gesture bar / home indicator on phones that draw under it, and
+  //   the banner can never be taller than the visible screen (100dvh tracks
+  //   the browser's own toolbars); if it ever is, it scrolls instead of
+  //   pushing the buttons off-screen.
+  // - z-[55]: above the chat bubble (z-50), below the signup popup (z-60).
+  // All text/button pairs pass WCAG AA (4.5:1) in both themes.
   return (
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur dark:border-white/10 dark:bg-[#0A1419]/97"
+      className="fixed inset-x-0 bottom-0 z-[55] max-h-[100dvh] overflow-y-auto border-t border-black/10 bg-white pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.12)] dark:border-white/15 dark:bg-[#0A1419]"
     >
-      <div className="shell mx-auto flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-        <p className="text-sm leading-6 text-[#334155] dark:text-[#d5dde4]">
+      <div className="shell mx-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p className="text-sm leading-snug text-[#334155] dark:text-[#d5dde4]">
           We use cookies for analytics and advertising (Google Analytics, Meta Pixel) to see what's working. See our{' '}
-          <a href="/privacy" className="font-semibold text-[#008C9E] underline-offset-4 hover:underline dark:text-[#4CAF50]">
+          <a
+            href="/privacy"
+            className="font-semibold text-[#006a73] underline underline-offset-4 dark:text-[#4CAF50]"
+          >
             Privacy Policy
           </a>
           .
         </p>
-        <div className="flex shrink-0 gap-3">
+        <div className="grid shrink-0 grid-cols-2 gap-3 sm:flex">
           <button
             type="button"
             onClick={handleDecline}
-            className="rounded-full border border-[#121212]/20 px-5 py-2 text-sm font-semibold text-[#121212] transition hover:bg-[#121212]/5 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+            className="min-h-12 rounded-full border border-[#121212]/30 px-6 text-base font-semibold text-[#121212] transition hover:bg-[#121212]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006a73] dark:border-white/40 dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-[#4CAF50]"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="rounded-full bg-[#008C9E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+            className="min-h-12 rounded-full bg-[#4CAF50] px-6 text-base font-semibold text-[#03253B] transition hover:bg-[#43a047] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03253B] dark:focus-visible:outline-[#4CAF50]"
           >
             Accept
           </button>

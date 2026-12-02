@@ -143,7 +143,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+          className="inline-flex w-full justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
         >
           {isSubmitting ? 'Sending...' : 'Send message'}
         </button>
@@ -186,7 +186,7 @@ export default function ContactForm() {
               <button
                 type="button"
                 onClick={handleBackToWebsite}
-                className="flex-1 rounded-full bg-[#008C9E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                className="flex-1 rounded-full bg-[#008C9E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
               >
                 Back to Website
               </button>

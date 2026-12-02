@@ -231,7 +231,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="mt-6 rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                      className="mt-6 rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
                     >
                       Close
                     </button>
@@ -271,7 +271,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
                       >
                         {isSubmitting ? 'Submitting...' : form.buttonLabel}
                       </button>

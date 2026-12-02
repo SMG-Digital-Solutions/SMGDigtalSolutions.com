@@ -35,7 +35,7 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
               onClick={() => onChange(option.value)}
               className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
                 isActive
-                  ? 'text-white'
+                  ? 'text-white dark:text-[#03253B]'
                   : 'text-[#121212]/70 hover:text-[#121212] dark:text-white/70 dark:hover:text-white'
               }`}
             >

@@ -60,7 +60,7 @@ function OfferCard({ offer }: { offer: Offer }) {
             summaryLines: [offer.description],
           })
         }
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
         data-cta={`audit-offer-${offer.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
       >
         Book this

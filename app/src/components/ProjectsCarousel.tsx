@@ -136,7 +136,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#00798A] dark:bg-[#4CAF50] dark:text-[#0b2410] dark:hover:bg-[#43a648]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#00798A] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#43a648]"
                     >
                       View Live Demo
                       <span className="sr-only"> for {project.title} (opens in a new tab)</span>
