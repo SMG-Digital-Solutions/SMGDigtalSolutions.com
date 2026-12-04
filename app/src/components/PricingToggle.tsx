@@ -21,7 +21,7 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
     <MotionConfig reducedMotion="user">
       <div
         role="tablist"
-        aria-label="Pricing type"
+        aria-label="Plan type"
         className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/70 p-1 backdrop-blur dark:border-white/10 dark:bg-[#122435]/70"
       >
         {options.map((option) => {
@@ -35,7 +35,7 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
               onClick={() => onChange(option.value)}
               className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
                 isActive
-                  ? 'text-white'
+                  ? 'text-white dark:text-[#03253B]'
                   : 'text-[#121212]/70 hover:text-[#121212] dark:text-white/70 dark:hover:text-white'
               }`}
             >
@@ -43,7 +43,7 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
                 <motion.span
                   layoutId="pricing-toggle-pill"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-[#008C9E] dark:bg-[#4CAF50]"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#0C7684] dark:bg-[#56AA51]"
                 />
               )}
               {option.label}

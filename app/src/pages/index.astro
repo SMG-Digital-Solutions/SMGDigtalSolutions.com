@@ -15,6 +15,7 @@ import Testimonials from '../components/Testimonials.astro';
 import ScrollRevealImmediate from '../components/ScrollRevealImmediate';
 import InlineSignupForm from '../components/InlineSignupForm';
 import HealthCheckTool from '../components/HealthCheckTool';
+import AuditOffers from '../components/AuditOffers';
 import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/Logo-Removed-Background.svg';
@@ -74,11 +75,11 @@ const clientLogos = [
                       staticText="Stop losing customers to your "
                       typedText="competitors."
                     />
-                    <span class="mt-5 block text-xl lg:mt-6 lg:text-2xl text-[#008C9E] dark:text-[#4CAF50]">Get a high-converting web asset built to capture leads 24/7.</span>
+                    <span class="mt-5 block text-xl lg:mt-6 lg:text-2xl text-[#0C7684] dark:text-[#56AA51]">No setup fee. Live in 7 days.</span>
                   </h1>
                 </ScrollRevealImmediate>
                 <p class="hero-stagger-1 max-w-2xl text-base leading-7 text-[#4b5563] dark:text-white/70 drop-shadow-sm">
-                  SMG Digital Solutions creates speed-first websites that turn visitors into actionable leads for growing businesses.
+                  SMG Digital Solutions builds speed-first websites that turn visitors into actionable leads for growing businesses — live in a week, not months.
                 </p>
               </div>
               <div class="hero-stagger-2 flex flex-wrap items-center gap-3">
@@ -97,7 +98,7 @@ const clientLogos = [
 
       <section class="shell py-6" aria-label="Trusted by">
         <div class="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-[1.5rem] border border-black/10 bg-white/80 px-6 py-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:flex-row sm:justify-center sm:gap-10">
-          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Trusted by</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Trusted by</p>
           <div class="flex flex-wrap items-start justify-center gap-6">
             {clientLogos.map((client) => (
               <div class="flex flex-col items-center gap-2">
@@ -117,7 +118,7 @@ const clientLogos = [
         <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
           <div class="mb-12 lg:mb-14">
             <div class="max-w-4xl space-y-4">
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Service focus</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Service focus</p>
               <h2 id="services-heading" class="text-xl font-black leading-[1.15] tracking-tight text-[#121212] dark:text-[#F7F7F7] md:text-[1.65rem] lg:text-[1.8rem]">AI-Powered Digital Solutions for Businesses at All Stages</h2>
               <p class="max-w-3xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">Stop settling for slow, one-size-fits-all platforms. We combine AI-driven development with human strategy to build custom, high-performance websites that capture leads and scale your brand.</p>
             </div>
@@ -133,19 +134,19 @@ const clientLogos = [
         <section id="health-check" class="shell py-8" aria-labelledby="health-check-heading">
           <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
             <div class="mx-auto max-w-2xl text-center">
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Free tool</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Free tool</p>
               <h2 id="health-check-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7] sm:text-4xl">
                 Is Your Website Slowing Down Your Business?
               </h2>
               <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">
-                Get a instant, comprehensive audit of your site's performance, SEO, and security in under 60 seconds—completely free.
+                Get an instant, comprehensive audit of your site's performance, SEO, and security in under 60 seconds—completely free.
               </p>
             </div>
 
             <div class="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-3">
               {healthCheckMetrics.map((metric) => (
                 <div class="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#008C9E]/10 text-[#008C9E] dark:bg-[#4CAF50]/15 dark:text-[#4CAF50]">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0C7684]/10 text-[#0C7684] dark:bg-[#56AA51]/15 dark:text-[#56AA51]">
                     <metric.icon size={20} weight="bold" aria-hidden="true" />
                   </span>
                   <div>
@@ -167,16 +168,33 @@ const clientLogos = [
         </section>
       )}
 
+      <section id="audit-offers" class="shell py-8" aria-labelledby="audit-offers-heading">
+        <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Quick Fixes</p>
+            <h2 id="audit-offers-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7] sm:text-4xl">
+              Two Quick Wins, at a Fixed Price
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">
+              Not ready for a full website yet? Start with the free instant audit above, then get found on Google and look professional over email. Each fee is credited toward a website build if you book one within 30 days.
+            </p>
+          </div>
+          <div class="mt-8">
+            <AuditOffers client:visible />
+          </div>
+        </div>
+      </section>
+
       {content.testimonials.length > 0 && <Testimonials testimonials={content.testimonials} />}
 
-      <!-- Pricing and Packages -->
+      <!-- Plans and Packages -->
       <Services addOnCategories={content.addOnCategories} pricingCallout={content.banners.pricingCallout} />
 
       <section class="shell py-8" aria-labelledby="final-cta-heading">
         <div class="rounded-[2rem] border border-black/10 bg-white/80 p-8 text-center shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
-          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Ready to launch</p>
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Ready to launch</p>
           <h2 id="final-cta-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Let’s turn your next customer visit into a booked conversation.</h2>
-          <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#4b5563] dark:text-[#d5dde4]">Click the button below request a demo and start the conversation with a team that builds for speed, clarity, and revenue.</p>
+          <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#4b5563] dark:text-[#d5dde4]">Click the button below to request a demo and start the conversation with a team that builds for speed, clarity, and revenue.</p>
           <div class="mt-8 flex justify-center">
             <DemoButton client:idle />
           </div>
@@ -187,7 +205,7 @@ const clientLogos = [
         <div class="mx-auto max-w-5xl rounded-[2rem] border border-black/10 bg-white/80 p-8 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
           <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Contact us</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Contact us</p>
               <h2 id="contact-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Need more customization? Let’s talk.</h2>
               <p class="mt-4 max-w-2xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">Fill out the form and we’ll follow up with a fast, transparent quote that fits your local business goals.</p>
             </div>

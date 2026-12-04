@@ -1,6 +1,5 @@
 ---
 import PricingPlans from './PricingPlans.tsx';
-import InteractiveQuoteCalculator from './InteractiveQuoteCalculator.tsx';
 import AddOnsSection from './AddOnsSection.tsx';
 import type { AddOnCategoryContent, BannerContent } from '../lib/content';
 
@@ -27,17 +26,13 @@ const calloutMessage =
   </div>
 
   <div class="mb-6">
-    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">Service Tier & Pricing</p>
-    <h2 id="packages-heading" class="mt-2 text-3xl font-black">Pricing and Packages</h2>
+    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Service Tiers</p>
+    <h2 id="packages-heading" class="mt-2 text-3xl font-black">Plans and Packages</h2>
   </div>
 
   <PricingPlans client:visible />
 
   <div class="mt-14">
     <AddOnsSection client:visible categories={addOnCategories} />
-  </div>
-
-  <div class="mt-14">
-    <InteractiveQuoteCalculator client:visible />
   </div>
 </section>

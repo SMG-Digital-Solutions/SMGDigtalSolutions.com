@@ -1,0 +1,94 @@
+import { MotionConfig, motion, type Variants } from 'framer-motion';
+import { openBookingDrawer } from './BookingDrawer';
+
+interface Offer {
+  name: string;
+  price: string;
+  description: string;
+  bestFor: string;
+}
+
+// Two small fixed-price services for owners who aren't ready for a full
+// build yet. Each fee is credited toward a website build or refresh booked
+// within 30 days (see the note below the grid). Audits and calls are free
+// (the instant audit tool above, and booking a call), so no paid audit or
+// paid call is listed here.
+const OFFERS: Offer[] = [
+  {
+    name: 'Google Profile Quick Fix',
+    price: '$149',
+    description: 'Your Google Business Profile set up or corrected — hours, photos, categories, services.',
+    bestFor: 'Businesses not showing up on Google Maps',
+  },
+  {
+    name: 'Business Email Setup',
+    price: '$75',
+    description: 'A professional email on your own domain, set up and tested.',
+    bestFor: 'Owners still using a Gmail or Yahoo address for business',
+  },
+];
+
+const gridVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+};
+
+function OfferCard({ offer }: { offer: Offer }) {
+  return (
+    <motion.article
+      variants={cardVariants}
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+      className="flex h-full flex-col rounded-[1.5rem] bg-white/65 p-6 dark:bg-[#122435]/75"
+    >
+      <h3 className="text-lg font-black tracking-tight text-[#0f172a] dark:text-[#F7F7F7]">{offer.name}</h3>
+      <p className="mt-1 text-2xl font-black text-[#0C7684] dark:text-[#56AA51]">{offer.price}</p>
+      <p className="mt-3 flex-1 text-sm leading-6 text-[#334155] dark:text-[#cbd5e1]">{offer.description}</p>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#4b5563] dark:text-[#d5dde4]">
+        Best for: {offer.bestFor}
+      </p>
+      <button
+        type="button"
+        onClick={() =>
+          openBookingDrawer({
+            context: `${offer.name} — ${offer.price}`,
+            summaryLines: [offer.description],
+          })
+        }
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#0C7684] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
+        data-cta={`audit-offer-${offer.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+      >
+        Book this
+      </button>
+    </motion.article>
+  );
+}
+
+export default function AuditOffers() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={gridVariants}
+          className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2"
+        >
+          {OFFERS.map((offer) => (
+            <OfferCard key={offer.name} offer={offer} />
+          ))}
+        </motion.div>
+        <p className="mx-auto mt-6 max-w-xl text-center text-xs text-[#4b5563] dark:text-[#d5dde4]">
+          Both fees are credited toward a website build or refresh booked within 30 days. Payment is due at
+          booking.
+        </p>
+      </div>
+    </MotionConfig>
+  );
+}

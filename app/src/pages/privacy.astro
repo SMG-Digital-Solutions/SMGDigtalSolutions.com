@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft } from '@phosphor-icons/react';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/Logo-Removed-Background.svg';
+
+const LAST_REVIEWED = 'October 28, 2026';
+---
+
+<Layout
+  title="Privacy Policy | SMG Digital Solutions"
+  description="How SMG Digital Solutions collects, uses, and protects information from visitors, leads, and clients."
+>
+  <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
+    <header class="w-full">
+      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary">
+        <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
+          <a href="/" class="flex items-center gap-4">
+            <div class="flex h-12 max-w-[190px] items-center">
+              <Image src={logo} alt="SMG Digital Solutions" width={180} height={48} class="h-full w-auto object-contain" />
+            </div>
+          </a>
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          >
+            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            Back to home
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="shell py-12 sm:py-16" aria-labelledby="privacy-heading">
+        <div class="mx-auto max-w-3xl rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Legal</p>
+          <h1 id="privacy-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+            Privacy Policy
+          </h1>
+          <p class="mt-2 text-sm text-[#4b5563] dark:text-[#d5dde4]">Last reviewed: {LAST_REVIEWED}</p>
+
+          <div class="mt-8 space-y-8 text-base leading-7 text-[#334155] [&_a]:font-semibold [&_a]:text-[#0C7684] [&_a:hover]:underline dark:text-[#cbd5e1] dark:[&_a]:text-[#56AA51]">
+            <section aria-labelledby="collect-heading">
+              <h2 id="collect-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Information we collect
+              </h2>
+              <p class="mt-3">
+                <span class="font-semibold">Information you give us.</span> When you submit a contact form, book an
+                audit, request a quote, or message our chat assistant, we collect what you enter — things like
+                your name, email, phone number, business name, and the details of your project or question.
+              </p>
+              <p class="mt-3">
+                <span class="font-semibold">Project information.</span> If you become a client, we collect what's
+                needed to build and run your site or portal account — login details, content you provide, and
+                records of the work we do for you.
+              </p>
+              <p class="mt-3">
+                <span class="font-semibold">Automatic information.</span> We use cookies and similar technology
+                (Google Analytics and the Meta Pixel) to see how visitors use the site — pages viewed, general
+                location, device and browser type, and which link or ad brought you here. These only load after
+                you accept cookies in the banner shown on your first visit.
+              </p>
+            </section>
+
+            <section aria-labelledby="use-heading">
+              <h2 id="use-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                How we use it
+              </h2>
+              <ul class="mt-3 list-disc space-y-2 pl-5">
+                <li>Respond to your message, quote request, or audit booking.</li>
+                <li>Build, host, and support your project if you become a client.</li>
+                <li>Understand how people use the site, and improve it.</li>
+                <li>Measure whether our ads and content are working (if you've accepted analytics/advertising cookies).</li>
+                <li>Send you updates you've asked for, like audit results or project status.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="share-heading">
+              <h2 id="share-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Who we share it with
+              </h2>
+              <p class="mt-3">
+                We don't sell your information. We share it only with the services that help us run this site and
+                our business:
+              </p>
+              <ul class="mt-3 list-disc space-y-2 pl-5">
+                <li><span class="font-semibold">Hosting</span> — Netlify, which serves this site and its security
+                  headers.</li>
+                <li><span class="font-semibold">Forms and messaging</span> — our own project database, which
+                  stores form submissions and chat conversations you start with us.</li>
+                <li><span class="font-semibold">Email</span> — Resend, which delivers notification and reply
+                  emails on our behalf.</li>
+                <li><span class="font-semibold">Analytics</span> — Google Analytics, if you've accepted cookies.</li>
+                <li><span class="font-semibold">Advertising</span> — Meta (Facebook) Pixel, if you've accepted
+                  cookies, to measure ad performance.</li>
+              </ul>
+              <p class="mt-3">
+                We may also disclose information if required by law, or to protect our rights or the safety of
+                others.
+              </p>
+            </section>
+
+            <section aria-labelledby="cookies-heading">
+              <h2 id="cookies-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Cookies
+              </h2>
+              <p class="mt-3">
+                We show a cookie banner on your first visit. If you accept, Google Analytics and the Meta Pixel
+                load and set cookies to track usage and ad performance. If you decline, neither loads, and only
+                the technical cookies needed for the site to function (like remembering your light/dark theme
+                choice) are used. You can change your mind at any time by clearing your browser's cookies for
+                this site, which brings the banner back on your next visit.
+              </p>
+            </section>
+
+            <section aria-labelledby="retain-heading">
+              <h2 id="retain-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                How long we keep it
+              </h2>
+              <p class="mt-3">
+                We keep lead and project information for as long as reasonably needed to respond to you, deliver
+                services, and meet our own business and legal record-keeping needs, then delete or anonymize it.
+              </p>
+            </section>
+
+            <section aria-labelledby="security-heading">
+              <h2 id="security-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Security
+              </h2>
+              <p class="mt-3">
+                We use reasonable technical and organizational measures to protect your information, including
+                encrypted connections (HTTPS) and access controls on our systems. No method of transmission or
+                storage is 100% secure, so we can't guarantee absolute security.
+              </p>
+            </section>
+
+            <section aria-labelledby="choices-heading">
+              <h2 id="choices-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Your choices and rights
+              </h2>
+              <p class="mt-3">
+                You can ask us to access, correct, or delete the personal information we hold about you, or ask
+                what we've collected, by contacting us below. If you're a California resident, you have
+                additional rights under California privacy law to know what's collected and to request deletion;
+                we honor those requests the same way for every visitor, regardless of location.
+              </p>
+            </section>
+
+            <section aria-labelledby="children-heading">
+              <h2 id="children-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Children
+              </h2>
+              <p class="mt-3">
+                This site is intended for business owners and is not directed at children. We don't knowingly
+                collect personal information from anyone under 13.
+              </p>
+            </section>
+
+            <section aria-labelledby="changes-heading">
+              <h2 id="changes-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Changes to this policy
+              </h2>
+              <p class="mt-3">
+                We may update this policy as our tools or practices change. We'll update the "Last reviewed" date
+                above when we do.
+              </p>
+            </section>
+
+            <section aria-labelledby="contact-heading">
+              <h2 id="contact-heading" class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
+                Contact
+              </h2>
+              <p class="mt-3">Questions about this policy, or a request about your information:</p>
+              <ul class="mt-3 space-y-1">
+                <li>SMG Digital Solutions</li>
+                <li>Email: <a href="mailto:hello@smgdigitalsolutions.com">hello@smgdigitalsolutions.com</a></li>
+                <li>Phone: <a href="tel:407-270-1023">407-270-1023</a></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

@@ -1,15 +1,18 @@
 ---
 import '../styles/global.css';
 import logo from '../assets/Logo-Removed-Background.svg';
+import ogImage from '../assets/SMGDitialSolutions-logo.png';
 import { THEME_STORAGE_KEY } from '../lib/theme';
 import { getSiteContent } from '../lib/content';
 import AnnouncementBanner from '../components/AnnouncementBanner.astro';
 import SignupPopup from '../components/SignupPopup';
 import ChatWidget from '../components/ChatWidget';
+import CookieConsent from '../components/CookieConsent';
+import { COOKIE_CONSENT_STORAGE_KEY } from '../lib/consent';
 
 const {
-  title = 'SMG Digital Solutions | High-Converting Websites for Florida & USVI',
-  description = 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the U.S. Virgin Islands.',
+  title = 'SMG Digital Solutions | High-Converting Websites for Florida & the Caribbean',
+  description = 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the Caribbean.',
 } = Astro.props;
 
 // Fetched independently from any page-level content fetch (index.astro does
@@ -21,6 +24,11 @@ const { banners, signupForms } = await getSiteContent();
 // Astro.site (set in astro.config.mjs) + the current path — a static build
 // has no request context to infer the real origin from otherwise.
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// One site-wide social preview image (the brand mark — blue background,
+// palm tree, pixel accents) rather than a per-page screenshot, since the
+// site doesn't have per-page hero images available to generate one from.
+const ogImageUrl = new URL(ogImage.src, Astro.site).toString();
 
 // Only rendered when set (production, via netlify.toml) — local dev builds
 // stay untracked so test traffic never lands in the real GA4 property.
@@ -35,10 +43,10 @@ const organizationSchema = {
   name: 'SMG Digital Solutions',
   url: 'https://smgdigitalsolutions.com',
   logo: new URL(logo.src, Astro.site).toString(),
-  description: 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the U.S. Virgin Islands.',
+  description: 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the Caribbean.',
   telephone: '+1-407-270-1023',
   email: 'hello@smgdigitalsolutions.com',
-  areaServed: ['Florida', 'U.S. Virgin Islands'],
+  areaServed: ['Florida', 'Caribbean'],
   sameAs: [
     'https://www.instagram.com/smgdigital.solutions',
     'https://www.linkedin.com/company/smgdigitalsolutions/',
@@ -52,24 +60,34 @@ const organizationSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {gaMeasurementId && (
-      <>
-        <!-- Google tag (gtag.js) -->
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
-        <script is:inline define:vars={{ gaMeasurementId }}>
+    <!--
+      GA4 + Meta Pixel, gated behind cookie consent (SMG Security & Legal
+      Launch Checklist section 9: tracking cookies only load after
+      consent). Both tags are defined as no-ops here and only actually
+      fire once window.__smgEnableTracking() runs — either immediately
+      below, if the visitor already accepted on a prior visit, or later
+      when CookieConsent.tsx calls it in response to the "Accept" click.
+    -->
+    <script is:inline define:vars={{ gaMeasurementId, metaPixelId, COOKIE_CONSENT_STORAGE_KEY }}>
+      (function () {
+        function loadGoogleAnalytics() {
+          if (!gaMeasurementId || window.__smgGaLoaded) return;
+          window.__smgGaLoaded = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaMeasurementId;
+          document.head.appendChild(script);
           window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-          gtag('js', new Date());
-          gtag('config', gaMeasurementId);
-        </script>
-      </>
-    )}
-    {metaPixelId && (
-      <>
-        <!-- Meta Pixel Code -->
-        <script is:inline define:vars={{ metaPixelId }}>
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('js', new Date());
+          window.gtag('config', gaMeasurementId);
+        }
+
+        function loadMetaPixel() {
+          if (!metaPixelId || window.__smgMetaLoaded) return;
+          window.__smgMetaLoaded = true;
           !(function (f, b, e, v, n, t, s) {
             if (f.fbq) return;
             n = f.fbq = function () {
@@ -88,13 +106,22 @@ const organizationSchema = {
           })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
           fbq('init', metaPixelId);
           fbq('track', 'PageView');
-        </script>
-        <noscript>
-          <img height="1" width="1" style="display:none" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
-        </noscript>
-        <!-- End Meta Pixel Code -->
-      </>
-    )}
+        }
+
+        window.__smgEnableTracking = function () {
+          loadGoogleAnalytics();
+          loadMetaPixel();
+        };
+
+        try {
+          if (localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) === 'accepted') {
+            window.__smgEnableTracking();
+          }
+        } catch (error) {
+          // Storage unavailable — stay untracked rather than guess consent.
+        }
+      })();
+    </script>
     <!--
       Theme init: runs synchronously, before anything paints, so the site
       never flashes the wrong theme on load. Resolution order: an explicit
@@ -128,6 +155,14 @@ const organizationSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="canonical" href={canonicalUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <link rel="icon" type="image/svg+xml" href={logo.src} />
@@ -157,13 +192,14 @@ const organizationSchema = {
     -->
     <a
       href="#main-content"
-      class="sr-only z-[100] rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-[#4CAF50]"
+      class="sr-only z-[100] rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-[#56AA51] dark:text-[#03253B]"
     >
       Skip to main content
     </a>
     <AnnouncementBanner banner={banners.announcement} />
     <SignupPopup client:idle form={signupForms.popup} />
     <ChatWidget client:idle />
+    <CookieConsent client:load />
     <slot />
     <!--
       Pageview + CTA-click tracking for the admin app's Analytics dashboard.

@@ -9,11 +9,14 @@ const GENERIC_ERROR_MESSAGE =
 
 interface ContactFormData {
   name: string;
+  business: string;
   email: string;
+  phone: string;
   message: string;
+  timing: string;
 }
 
-const EMPTY_FORM: ContactFormData = { name: '', email: '', message: '' };
+const EMPTY_FORM: ContactFormData = { name: '', business: '', email: '', phone: '', message: '', timing: 'Within a month' };
 
 /**
  * Primary "Contact us" form. Submits to the companion admin app's
@@ -40,7 +43,15 @@ export default function ContactForm() {
       await submitLead({
         name: formData.name,
         email: formData.email,
+        phone: formData.phone || undefined,
         message: formData.message,
+        // Business name and timing don't have their own Lead fields —
+        // packed into context the same way a selected pricing plan is
+        // (see BookingDrawer.tsx), rather than a schema/migration change
+        // that needs a database connection to apply.
+        context: [formData.business ? `Business: ${formData.business}` : null, `Timing: ${formData.timing}`]
+          .filter(Boolean)
+          .join('\n'),
         source: 'CONTACT_FORM',
       });
 
@@ -77,6 +88,15 @@ export default function ContactForm() {
             disabled={isSubmitting}
           />
           <FormField
+            label="Business"
+            name="business"
+            value={formData.business}
+            onChange={updateField('business')}
+            disabled={isSubmitting}
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField
             label="Email"
             name="email"
             type="email"
@@ -85,27 +105,53 @@ export default function ContactForm() {
             required
             disabled={isSubmitting}
           />
+          <FormField
+            label="Phone / WhatsApp"
+            name="phone"
+            type="tel"
+            value={formData.phone}
+            onChange={updateField('phone')}
+            disabled={isSubmitting}
+          />
         </div>
         <FormField
-          label="Message"
+          label="What do you need?"
           name="message"
           value={formData.message}
           onChange={updateField('message')}
           required
           disabled={isSubmitting}
           multiline
-          rows={5}
+          rows={4}
         />
+        <label className="block text-sm font-semibold text-[#121212] dark:text-[#F7F7F7]">
+          Rough timing
+          <select
+            name="timing"
+            value={formData.timing}
+            onChange={(event) => updateField('timing')(event.target.value)}
+            disabled={isSubmitting}
+            className="mt-2 w-full rounded-3xl border border-black/10 bg-white px-4 py-3 text-sm font-normal text-[#121212] outline-none transition focus:border-[#0C7684] focus:ring-2 focus:ring-[#0C7684]/20 disabled:opacity-50 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7]"
+          >
+            <option>Within a month</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
 
         {submitError && <FormErrorMessage message={submitError} />}
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+          className="inline-flex w-full justify-center rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
         >
           {isSubmitting ? 'Sending...' : 'Send message'}
         </button>
+        <p className="text-center text-xs text-[#4b5563] dark:text-[#d5dde4]">
+          We reply within 1 business day — your details are never shared.
+          <br />
+          Mon–Fri, 9am–5pm Eastern
+        </p>
       </form>
 
       {showSuccess && (
@@ -117,8 +163,8 @@ export default function ContactForm() {
         >
           <div className="w-full max-w-md rounded-[2rem] border border-black/10 bg-white p-8 shadow-lg dark:border-white/10 dark:bg-[#1A2B3C]">
             <div className="text-center">
-              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#4CAF50]/20">
-                <CheckCircle size={32} weight="bold" className="text-[#4CAF50]" aria-hidden="true" />
+              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
+                <CheckCircle size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
               </div>
               <h3 id="contact-success-heading" className="text-2xl font-black text-[#121212] dark:text-[#F7F7F7]">
                 Message Sent!
@@ -140,7 +186,7 @@ export default function ContactForm() {
               <button
                 type="button"
                 onClick={handleBackToWebsite}
-                className="flex-1 rounded-full bg-[#008C9E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                className="flex-1 rounded-full bg-[#0C7684] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
               >
                 Back to Website
               </button>

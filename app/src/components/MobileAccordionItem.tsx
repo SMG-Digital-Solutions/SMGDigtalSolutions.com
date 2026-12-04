@@ -38,7 +38,7 @@ export default function MobileAccordionItem({
         aria-controls={panelId}
         className="flex w-full items-center gap-3 px-4 py-4 text-left"
       >
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#008C9E]/10 text-[#008C9E] dark:bg-[#4CAF50]/10 dark:text-[#4CAF50]">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0C7684]/10 text-[#0C7684] dark:bg-[#56AA51]/10 dark:text-[#56AA51]">
           <IconComponent size={18} weight="bold" />
         </span>
         <span className="flex-1">

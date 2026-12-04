@@ -206,7 +206,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                 className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-[1.5rem] border border-black/10 bg-[#F7F7F7] p-6 shadow-2xl dark:border-white/10 dark:bg-[#0F1B2C] sm:p-8"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">
                     <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
                     Join our list
                   </p>
@@ -222,8 +222,8 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
 
                 {showSuccess ? (
                   <div role="status" className="mt-4 flex flex-col items-center py-6 text-center">
-                    <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#4CAF50]/20">
-                      <EnvelopeSimple size={32} weight="bold" className="text-[#4CAF50]" aria-hidden="true" />
+                    <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
+                      <EnvelopeSimple size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
                     </div>
                     <p className="text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
                       You&apos;re on the list! Keep an eye on your inbox.
@@ -231,7 +231,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="mt-6 rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                      className="mt-6 rounded-full bg-[#0C7684] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                     >
                       Close
                     </button>
@@ -271,7 +271,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                       >
                         {isSubmitting ? 'Submitting...' : form.buttonLabel}
                       </button>

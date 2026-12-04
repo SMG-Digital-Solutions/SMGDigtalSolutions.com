@@ -16,9 +16,10 @@ export interface BookingDrawerPayload {
    */
   isDemoRequest?: boolean;
   /**
-   * Flags this submission as coming from the interactive quote calculator
-   * specifically (InteractiveQuoteCalculator.tsx's "Get this quote" button)
-   * — not the pricing plans' own "Get started" buttons, which open this
+   * Flags this submission as a built quote. Its only caller was the
+   * interactive quote calculator, removed from the site Nov 30 2026 (no
+   * public prices); kept so a future quote tool can reuse it. Not the
+   * pricing plans' own buttons, which open this
    * same drawer but with a different intent (a fixed plan tier, not a
    * built quote). Submits with source: 'QUOTE_REQUEST' instead of
    * 'BOOKING_DRAWER', which the admin's /api/leads route uses to opt the
@@ -50,7 +51,7 @@ const OPEN_EVENT = 'smg:open-booking-drawer';
  * Opens the singleton BookingDrawer (mounted once, near the root of the
  * page) from anywhere in the app. Decoupling "who opens the drawer" from
  * "the drawer itself" via a custom DOM event lets independent Astro islands
- * (PricingPlans, InteractiveQuoteCalculator, ...) trigger it without each
+ * (PricingPlans, AuditOffers, ...) trigger it without each
  * needing its own copy of the drawer or a shared React context that would
  * have to span separate hydration roots.
  */
@@ -212,7 +213,7 @@ export default function BookingDrawer() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">
                     <CalendarCheck size={16} weight="bold" aria-hidden="true" />
                     {payload.isDemoRequest ? 'Request a demo' : 'Book a call'}
                   </p>
@@ -248,8 +249,8 @@ export default function BookingDrawer() {
 
               {showSuccess ? (
                 <div role="status" className="mt-6 flex flex-1 flex-col items-center justify-center text-center">
-                  <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#4CAF50]/20">
-                    <CalendarCheck size={32} weight="bold" className="text-[#4CAF50]" aria-hidden="true" />
+                  <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
+                    <CalendarCheck size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
                   </div>
                   <p className="text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
                     {payload.isDemoRequest
@@ -259,7 +260,7 @@ export default function BookingDrawer() {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="mt-8 rounded-full bg-[#008C9E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                    className="mt-8 rounded-full bg-[#0C7684] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                   >
                     Close
                   </button>
@@ -314,7 +315,7 @@ export default function BookingDrawer() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:hover:bg-[#379d55]"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                   >
                     <PaperPlaneTilt size={18} weight="bold" aria-hidden="true" />
                     {isSubmitting ? 'Sending...' : 'Send request'}

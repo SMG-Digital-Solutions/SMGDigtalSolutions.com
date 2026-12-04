@@ -185,7 +185,7 @@ body {
 
   /* Light mode overrides - only in non-dark mode */
   html:not(.dark) .addon-rotor {
-    background: rgba(0, 140, 158, 0.15);
+    background: rgba(12, 118, 132, 0.15);
     border-radius: 1.2rem;
     padding: 1.5px;
   }
@@ -238,13 +238,13 @@ body {
   html:not(.dark) .addon-rotor::before {
     background: conic-gradient(
       from 0deg,
-      rgba(0, 140, 158, 0.24) 0deg,
-      #008C9E 36deg,
-      rgba(0, 140, 158, 0.24) 96deg,
-      rgba(0, 140, 158, 0.18) 180deg,
-      #008C9E 216deg,
-      rgba(0, 140, 158, 0.22) 276deg,
-      rgba(0, 140, 158, 0.24) 360deg
+      rgba(12, 118, 132, 0.24) 0deg,
+      #0C7684 36deg,
+      rgba(12, 118, 132, 0.24) 96deg,
+      rgba(12, 118, 132, 0.18) 180deg,
+      #0C7684 216deg,
+      rgba(12, 118, 132, 0.22) 276deg,
+      rgba(12, 118, 132, 0.24) 360deg
     );
   }
 
@@ -287,13 +287,13 @@ body {
     border-radius: inherit;
     background: conic-gradient(
       from 0deg,
-      rgba(0, 140, 158, 0.24) 0deg,
-      #008C9E 36deg,
-      rgba(0, 140, 158, 0.24) 96deg,
-      rgba(0, 140, 158, 0.18) 180deg,
-      #008C9E 216deg,
-      rgba(0, 140, 158, 0.22) 276deg,
-      rgba(0, 140, 158, 0.24) 360deg
+      rgba(12, 118, 132, 0.24) 0deg,
+      #0C7684 36deg,
+      rgba(12, 118, 132, 0.24) 96deg,
+      rgba(12, 118, 132, 0.18) 180deg,
+      #0C7684 216deg,
+      rgba(12, 118, 132, 0.22) 276deg,
+      rgba(12, 118, 132, 0.24) 360deg
     );
     opacity: 0;
     will-change: transform, opacity;
@@ -577,26 +577,26 @@ body {
 
   /* Light mode - light background with subtle gradients */
   .hero-mesh {
-    background: radial-gradient(circle at 18% 12%, rgba(76, 175, 80, 0.06), transparent 46%),
-      radial-gradient(circle at 80% 16%, rgba(0, 140, 158, 0.08), transparent 52%),
+    background: radial-gradient(circle at 18% 12%, rgba(86, 170, 81, 0.06), transparent 46%),
+      radial-gradient(circle at 80% 16%, rgba(12, 118, 132, 0.08), transparent 52%),
       linear-gradient(140deg, #FFFFFF 10%, #F7F7F7 48%, #EEEEEE 100%);
   }
 
   .hero-mesh::before {
-    background: radial-gradient(circle at 22% 36%, rgba(76, 175, 80, 0.12), transparent 48%),
-      radial-gradient(circle at 68% 18%, rgba(0, 140, 158, 0.1), transparent 44%),
-      radial-gradient(circle at 78% 72%, rgba(0, 140, 158, 0.08), transparent 50%);
+    background: radial-gradient(circle at 22% 36%, rgba(86, 170, 81, 0.12), transparent 48%),
+      radial-gradient(circle at 68% 18%, rgba(12, 118, 132, 0.1), transparent 44%),
+      radial-gradient(circle at 78% 72%, rgba(12, 118, 132, 0.08), transparent 50%);
   }
 
   .hero-mesh::after {
-    background: radial-gradient(circle at 12% 78%, rgba(76, 175, 80, 0.08), transparent 42%),
-      radial-gradient(circle at 58% 56%, rgba(0, 140, 158, 0.08), transparent 46%),
-      radial-gradient(circle at 92% 24%, rgba(76, 175, 80, 0.06), transparent 42%);
+    background: radial-gradient(circle at 12% 78%, rgba(86, 170, 81, 0.08), transparent 42%),
+      radial-gradient(circle at 58% 56%, rgba(12, 118, 132, 0.08), transparent 46%),
+      radial-gradient(circle at 92% 24%, rgba(86, 170, 81, 0.06), transparent 42%);
   }
 
   .hero-mesh-orbit {
-    background: radial-gradient(circle at 28% 28%, rgba(76, 175, 80, 0.08), transparent 40%),
-      radial-gradient(circle at 72% 66%, rgba(0, 140, 158, 0.06), transparent 48%);
+    background: radial-gradient(circle at 28% 28%, rgba(86, 170, 81, 0.08), transparent 40%),
+      radial-gradient(circle at 72% 66%, rgba(12, 118, 132, 0.06), transparent 48%);
   }
 
   .hero-blob {
@@ -614,7 +614,7 @@ body {
     left: 10%;
     width: clamp(12rem, 28vw, 28rem);
     height: clamp(12rem, 28vw, 28rem);
-    background: radial-gradient(circle at 34% 36%, rgba(76, 175, 80, 0.8), rgba(76, 175, 80, 0.4) 50%, rgba(76, 175, 80, 0.1) 100%);
+    background: radial-gradient(circle at 34% 36%, rgba(86, 170, 81, 0.8), rgba(86, 170, 81, 0.4) 50%, rgba(86, 170, 81, 0.1) 100%);
     animation: heroBlobFloatA 14s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
     animation-delay: 0s;
   }
@@ -624,7 +624,7 @@ body {
     top: 15%;
     width: clamp(16rem, 32vw, 32rem);
     height: clamp(16rem, 32vw, 32rem);
-    background: radial-gradient(circle at 52% 44%, rgba(0, 140, 158, 0.75), rgba(0, 140, 158, 0.35) 50%, rgba(0, 140, 158, 0.05) 100%);
+    background: radial-gradient(circle at 52% 44%, rgba(12, 118, 132, 0.75), rgba(12, 118, 132, 0.35) 50%, rgba(12, 118, 132, 0.05) 100%);
     animation: heroBlobFloatB 16s cubic-bezier(0.17, 0.67, 0.83, 0.67) infinite;
     animation-delay: 1s;
   }
@@ -634,7 +634,7 @@ body {
     left: 20%;
     width: clamp(10rem, 22vw, 22rem);
     height: clamp(10rem, 22vw, 22rem);
-    background: radial-gradient(circle at 36% 50%, rgba(76, 175, 80, 0.7), rgba(76, 175, 80, 0.3) 50%, rgba(76, 175, 80, 0.05) 100%);
+    background: radial-gradient(circle at 36% 50%, rgba(86, 170, 81, 0.7), rgba(86, 170, 81, 0.3) 50%, rgba(86, 170, 81, 0.05) 100%);
     animation: heroBlobFloatC 18s cubic-bezier(0.39, 0.575, 0.565, 1) infinite;
     animation-delay: 2s;
   }
@@ -674,7 +674,7 @@ body {
     left: 10%;
     width: clamp(12rem, 28vw, 28rem);
     height: clamp(12rem, 28vw, 28rem);
-    background: radial-gradient(circle at 34% 36%, #66FF00, #4CAF50);
+    background: radial-gradient(circle at 34% 36%, #66FF00, #56AA51);
   }
 
   html.dark .hero-blob-b {
@@ -682,7 +682,7 @@ body {
     top: 15%;
     width: clamp(16rem, 32vw, 32rem);
     height: clamp(16rem, 32vw, 32rem);
-    background: radial-gradient(circle at 52% 44%, #00FFFF, #008C9E);
+    background: radial-gradient(circle at 52% 44%, #00FFFF, #0C7684);
   }
 
   html.dark .hero-blob-c {
@@ -690,7 +690,7 @@ body {
     left: 20%;
     width: clamp(10rem, 22vw, 22rem);
     height: clamp(10rem, 22vw, 22rem);
-    background: radial-gradient(circle at 36% 50%, #66FF00, #4CAF50);
+    background: radial-gradient(circle at 36% 50%, #66FF00, #56AA51);
   }
 
   @media (prefers-reduced-motion: reduce) {

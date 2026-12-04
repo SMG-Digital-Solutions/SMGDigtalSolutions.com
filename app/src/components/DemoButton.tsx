@@ -28,7 +28,7 @@ export default function DemoButton() {
         }}
         transition={{ type: 'spring', stiffness: 280, damping: 20 }}
         style={{ willChange: 'transform, box-shadow' }}
-        className="inline-flex min-w-[252px] items-center justify-center gap-2 rounded-full bg-[#4CAF50] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_36px_rgba(76,175,80,0.24)] transition hover:bg-[#3f9743] dark:bg-[#4CAF50]"
+        className="inline-flex min-w-[252px] items-center justify-center gap-2 rounded-full bg-[#56AA51] px-6 py-3.5 text-sm font-semibold text-[#03253B] shadow-[0_16px_36px_rgba(86,170,81,0.24)] transition hover:bg-[#4E9C49] dark:bg-[#56AA51]"
         aria-label="Request a custom demo"
         data-cta="demo-button"
       >
