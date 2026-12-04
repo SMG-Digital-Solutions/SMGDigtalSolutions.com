@@ -11,7 +11,7 @@ const GENERIC_UNLOCK_ERROR = "We couldn't send your results. Please try again, o
 type Step = 'url' | 'teaser' | 'sent';
 
 function scoreColor(score: number): string {
-  if (score >= 70) return 'text-[#4CAF50]';
+  if (score >= 70) return 'text-[#56AA51]';
   if (score >= 40) return 'text-[#e0a527]';
   return 'text-[#e05252]';
 }
@@ -24,7 +24,7 @@ function scoreLabel(score: number): string {
 }
 
 function scoreBadgeClasses(score: number): string {
-  if (score >= 70) return 'bg-[#4CAF50]/15 text-[#2f9e44] dark:bg-[#4CAF50]/20 dark:text-[#4CAF50]';
+  if (score >= 70) return 'bg-[#56AA51]/15 text-[#2f9e44] dark:bg-[#56AA51]/20 dark:text-[#56AA51]';
   if (score >= 40) return 'bg-[#e0a527]/15 text-[#a3720f] dark:bg-[#e0a527]/20 dark:text-[#e0a527]';
   return 'bg-[#e05252]/15 text-[#c23c3c] dark:bg-[#e05252]/20 dark:text-[#e05252]';
 }
@@ -155,7 +155,7 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
             >
               {isSubmitting ? 'Checking...' : form.buttonLabel}
               {!isSubmitting && <ArrowRight size={16} weight="bold" aria-hidden="true" />}
@@ -163,7 +163,7 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
           </form>
           {isSubmitting ? (
             <div role="status" className="mt-3 flex items-center gap-2 text-xs text-[#4b5563] dark:text-[#d5dde4]">
-              <span className="h-3 w-3 shrink-0 animate-spin rounded-full border-2 border-[#008C9E]/30 border-t-[#008C9E] dark:border-[#4CAF50]/30 dark:border-t-[#4CAF50]" />
+              <span className="h-3 w-3 shrink-0 animate-spin rounded-full border-2 border-[#0C7684]/30 border-t-[#0C7684] dark:border-[#56AA51]/30 dark:border-t-[#56AA51]" />
               {checkingStep}
             </div>
           ) : (
@@ -196,7 +196,7 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
               >
                 {isSubmitting ? 'Sending...' : 'Email me my results'}
               </button>
@@ -210,8 +210,8 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
 
       {step === 'sent' && (
         <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-black/10 bg-white/80 p-8 text-center dark:border-white/10 dark:bg-[#1A2B3C]/70">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#4CAF50]/20">
-            <EnvelopeSimple size={28} weight="bold" className="text-[#4CAF50]" aria-hidden="true" />
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#56AA51]/20">
+            <EnvelopeSimple size={28} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
           </div>
           <p role="status" className="text-base font-semibold text-[#121212] dark:text-[#F7F7F7]">
             Your results are on their way!

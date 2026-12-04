@@ -155,7 +155,7 @@ export default function ChatWidget() {
               aria-label="Live chat"
               className="flex h-[28rem] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-[1.5rem] border border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0F1B2C]"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-[#008C9E] px-4 py-3 dark:border-white/10 dark:bg-[#1A2B3C]">
+              <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-[#0C7684] px-4 py-3 dark:border-white/10 dark:bg-[#1A2B3C]">
                 <div>
                   <p className="text-sm font-bold text-white">SMG Digital Solutions</p>
                   <p className="text-xs text-white/80">AI assistant — usually replies in a minute</p>
@@ -176,7 +176,7 @@ export default function ChatWidget() {
                     <p
                       className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${
                         entry.role === 'VISITOR'
-                          ? 'bg-[#008C9E] text-white dark:bg-[#4CAF50] dark:text-[#03253B]'
+                          ? 'bg-[#0C7684] text-white dark:bg-[#56AA51] dark:text-[#03253B]'
                           : 'bg-[#F7F7F7] text-[#121212] dark:bg-[#122238] dark:text-[#F7F7F7]'
                       }`}
                     >
@@ -192,7 +192,7 @@ export default function ChatWidget() {
                   </div>
                 )}
                 {needsEmailForEscalation && (
-                  <div className="rounded-2xl border border-[#008C9E]/30 bg-[#008C9E]/5 p-3 dark:border-[#4CAF50]/30 dark:bg-[#4CAF50]/10">
+                  <div className="rounded-2xl border border-[#0C7684]/30 bg-[#0C7684]/5 p-3 dark:border-[#56AA51]/30 dark:bg-[#56AA51]/10">
                     <p className="mb-2 text-xs text-[#4b5563] dark:text-[#d5dde4]">
                       What&apos;s your email? Our team will follow up there.
                     </p>
@@ -204,12 +204,12 @@ export default function ChatWidget() {
                         onChange={(event) => setEmailDraft(event.target.value)}
                         placeholder="you@example.com"
                         disabled={isSending}
-                        className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-[#008C9E] focus:ring-2 focus:ring-[#008C9E]/20 dark:border-white/10 dark:bg-[#0F1B2C] dark:text-[#F7F7F7]"
+                        className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-[#0C7684] focus:ring-2 focus:ring-[#0C7684]/20 dark:border-white/10 dark:bg-[#0F1B2C] dark:text-[#F7F7F7]"
                       />
                       <button
                         type="submit"
                         disabled={isSending}
-                        className="shrink-0 rounded-full bg-[#008C9E] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+                        className="shrink-0 rounded-full bg-[#0C7684] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                       >
                         Send
                       </button>
@@ -225,7 +225,7 @@ export default function ChatWidget() {
                   type="button"
                   onClick={handleTalkToPerson}
                   disabled={isSending}
-                  className="inline-flex items-center gap-1.5 px-1.5 py-1 text-xs font-semibold text-[#008C9E] transition hover:underline disabled:opacity-50 dark:text-[#4CAF50]"
+                  className="inline-flex items-center gap-1.5 px-1.5 py-1 text-xs font-semibold text-[#0C7684] transition hover:underline disabled:opacity-50 dark:text-[#56AA51]"
                 >
                   <UserCircle size={16} weight="bold" aria-hidden="true" />
                   Talk to a person
@@ -240,13 +240,13 @@ export default function ChatWidget() {
                   onChange={(event) => setInput(event.target.value)}
                   placeholder="Type a message..."
                   disabled={isSending}
-                  className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-4 py-2.5 text-sm text-[#121212] outline-none transition focus:border-[#008C9E] focus:ring-2 focus:ring-[#008C9E]/20 disabled:opacity-50 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7]"
+                  className="min-w-0 flex-1 rounded-full border border-black/10 bg-white px-4 py-2.5 text-sm text-[#121212] outline-none transition focus:border-[#0C7684] focus:ring-2 focus:ring-[#0C7684]/20 disabled:opacity-50 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7]"
                 />
                 <button
                   type="submit"
                   disabled={isSending || !input.trim()}
                   aria-label="Send message"
-                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#008C9E] p-2.5 text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#0C7684] p-2.5 text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                 >
                   <PaperPlaneRight size={18} weight="bold" aria-hidden="true" />
                 </button>
@@ -260,7 +260,7 @@ export default function ChatWidget() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? 'Close chat' : 'Open chat'}
           aria-expanded={isOpen}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#008C9E] text-white shadow-xl transition hover:bg-[#006a73] hover:scale-105 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0C7684] text-white shadow-xl transition hover:bg-[#0A6470] hover:scale-105 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
         >
           {isOpen ? <X size={24} weight="bold" aria-hidden="true" /> : <ChatCircleDots size={26} weight="bold" aria-hidden="true" />}
         </button>

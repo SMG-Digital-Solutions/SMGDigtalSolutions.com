@@ -66,7 +66,7 @@ export default function CookieConsent() {
           We use cookies for analytics and advertising (Google Analytics, Meta Pixel) to see what's working. See our{' '}
           <a
             href="/privacy"
-            className="font-semibold text-[#006a73] underline underline-offset-4 dark:text-[#4CAF50]"
+            className="font-semibold text-[#0A6470] underline underline-offset-4 dark:text-[#56AA51]"
           >
             Privacy Policy
           </a>
@@ -76,14 +76,14 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={handleDecline}
-            className="min-h-12 rounded-full border border-[#121212]/30 px-6 text-base font-semibold text-[#121212] transition hover:bg-[#121212]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006a73] dark:border-white/40 dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-[#4CAF50]"
+            className="min-h-12 rounded-full border border-[#121212]/30 px-6 text-base font-semibold text-[#121212] transition hover:bg-[#121212]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A6470] dark:border-white/40 dark:text-white dark:hover:bg-white/10 dark:focus-visible:outline-[#56AA51]"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="min-h-12 rounded-full bg-[#4CAF50] px-6 text-base font-semibold text-[#03253B] transition hover:bg-[#43a047] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03253B] dark:focus-visible:outline-[#4CAF50]"
+            className="min-h-12 rounded-full bg-[#56AA51] px-6 text-base font-semibold text-[#03253B] transition hover:bg-[#4E9C49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03253B] dark:focus-visible:outline-[#56AA51]"
           >
             Accept
           </button>

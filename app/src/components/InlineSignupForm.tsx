@@ -42,7 +42,7 @@ export default function InlineSignupForm({ form }: { form: SignupFormContent | n
   return (
     <div className="rounded-[1.5rem] border border-black/10 bg-white/70 p-6 dark:border-white/10 dark:bg-white/5 sm:p-8">
       {form.imageUrl && <img src={form.imageUrl} alt="" className="mb-4 max-h-48 w-full rounded-xl object-cover" />}
-      <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#008C9E] dark:text-[#4CAF50]">
+      <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">
         <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
         Join our list
       </p>
@@ -51,7 +51,7 @@ export default function InlineSignupForm({ form }: { form: SignupFormContent | n
 
       {showSuccess ? (
         <div role="status" className="mt-5 flex items-center gap-2 text-sm text-[#4b5563] dark:text-[#d5dde4]">
-          <EnvelopeSimple size={18} weight="bold" className="text-[#4CAF50]" aria-hidden="true" />
+          <EnvelopeSimple size={18} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
           You&apos;re on the list! Keep an eye on your inbox.
         </div>
       ) : (
@@ -81,7 +81,7 @@ export default function InlineSignupForm({ form }: { form: SignupFormContent | n
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
             >
               {isSubmitting ? 'Submitting...' : form.buttonLabel}
             </button>

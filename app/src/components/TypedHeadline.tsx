@@ -103,7 +103,7 @@ export default function TypedHeadline({ staticText, typedText, className = '' }:
           ))}
         </motion.span>
         <motion.span
-          className="inline-block w-0.5 bg-[#008C9E] dark:bg-[#4CAF50]"
+          className="inline-block w-0.5 bg-[#0C7684] dark:bg-[#56AA51]"
           style={{
             height: '1.5em',
             verticalAlign: 'text-bottom',

@@ -93,7 +93,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
 
                 <div className="flex flex-col gap-5 p-6">
                   <div className="space-y-2">
-                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#008C9E] dark:text-[#4CAF50]">
+                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0C7684] dark:text-[#56AA51]">
                       <Wrench size={14} weight="bold" aria-hidden="true" />
                       {project.type}
                     </p>
@@ -112,7 +112,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                         <li key={highlight} className="flex items-start gap-2">
                           <span
                             aria-hidden="true"
-                            className="mt-2 inline-flex h-2 w-2 shrink-0 rounded-full bg-[#008C9E] dark:bg-[#4CAF50]"
+                            className="mt-2 inline-flex h-2 w-2 shrink-0 rounded-full bg-[#0C7684] dark:bg-[#56AA51]"
                           />
                           <span>{highlight}</span>
                         </li>
@@ -124,7 +124,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                     {project.stack.map((tool) => (
                       <span
                         key={tool}
-                        className="inline-flex items-center rounded-full border border-[#008C9E]/25 bg-[#008C9E]/10 px-3 py-1 text-xs font-semibold text-[#0f3347] dark:border-[#4CAF50]/30 dark:bg-[#4CAF50]/15 dark:text-[#d8f3dc]"
+                        className="inline-flex items-center rounded-full border border-[#0C7684]/25 bg-[#0C7684]/10 px-3 py-1 text-xs font-semibold text-[#0f3347] dark:border-[#56AA51]/30 dark:bg-[#56AA51]/15 dark:text-[#d8f3dc]"
                       >
                         {tool}
                       </span>
@@ -136,7 +136,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#00798A] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#43a648]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                     >
                       View Live Demo
                       <span className="sr-only"> for {project.title} (opens in a new tab)</span>
@@ -178,8 +178,8 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                   onClick={() => goTo(i, i > index ? 1 : -1)}
                   className={`h-2 rounded-full transition-all ${
                     i === index
-                      ? 'w-6 bg-[#008C9E] dark:bg-[#4CAF50]'
-                      : 'w-2 bg-[#008C9E]/25 hover:bg-[#008C9E]/40 dark:bg-[#4CAF50]/25 dark:hover:bg-[#4CAF50]/40'
+                      ? 'w-6 bg-[#0C7684] dark:bg-[#56AA51]'
+                      : 'w-2 bg-[#0C7684]/25 hover:bg-[#0C7684]/40 dark:bg-[#56AA51]/25 dark:hover:bg-[#56AA51]/40'
                   }`}
                 />
               ))}

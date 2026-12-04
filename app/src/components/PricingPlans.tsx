@@ -75,7 +75,7 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
     <article
       className={`flex h-full flex-col rounded-[1.5rem] p-6 ${
         plan.highlight
-          ? 'bg-[#008C9E]/15 ring-1 ring-[#008C9E]/30 dark:bg-[#4CAF50]/15 dark:ring-[#4CAF50]/30'
+          ? 'bg-[#0C7684]/15 ring-1 ring-[#0C7684]/30 dark:bg-[#56AA51]/15 dark:ring-[#56AA51]/30'
           : 'bg-white/65 dark:bg-[#122435]/75'
       } ${className}`}
     >
@@ -89,7 +89,7 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
       <ul className="mt-3 flex-1 space-y-2 text-sm leading-6 text-[#334155] dark:text-[#cbd5e1]">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2">
-            <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-[#008C9E] dark:text-[#4CAF50]" />
+            <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-[#0C7684] dark:text-[#56AA51]" />
             {feature}
           </li>
         ))}
@@ -102,7 +102,7 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
             summaryLines: plan.features,
           })
         }
-        className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+        className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
         data-cta={`pricing-${plan.tier.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
       >
         Book a free audit
@@ -158,7 +158,7 @@ function MobilePlanCarousel({ plans }: { plans: Plan[] }) {
               onClick={() => scrollToIndex(index)}
               className={`h-2 rounded-full transition-all ${
                 index === activeIndex
-                  ? 'w-6 bg-[#008C9E] dark:bg-[#4CAF50]'
+                  ? 'w-6 bg-[#0C7684] dark:bg-[#56AA51]'
                   : 'w-2 bg-[#121212]/15 dark:bg-white/20'
               }`}
             />

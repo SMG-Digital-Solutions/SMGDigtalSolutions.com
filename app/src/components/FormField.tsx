@@ -10,7 +10,7 @@
  */
 
 const FIELD_CLASSES =
-  'mt-2 w-full border border-black/10 bg-white px-4 py-3 text-sm font-normal text-[#121212] outline-none transition focus:border-[#008C9E] focus:ring-2 focus:ring-[#008C9E]/20 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7] disabled:opacity-50';
+  'mt-2 w-full border border-black/10 bg-white px-4 py-3 text-sm font-normal text-[#121212] outline-none transition focus:border-[#0C7684] focus:ring-2 focus:ring-[#0C7684]/20 dark:border-white/10 dark:bg-[#122238] dark:text-[#F7F7F7] disabled:opacity-50';
 
 const LABEL_CLASSES = 'block text-sm font-semibold text-[#121212] dark:text-[#F7F7F7]';
 

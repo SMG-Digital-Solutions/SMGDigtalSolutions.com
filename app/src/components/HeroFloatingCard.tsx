@@ -21,8 +21,8 @@ export default function HeroFloatingCard() {
         style={{ position: 'relative', zIndex: 100 }}
       >
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#4CAF50]/30 to-[#008C9E]/20">
-            <Sparkle size={24} weight="bold" className="text-[#4CAF50]" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#56AA51]/30 to-[#0C7684]/20">
+            <Sparkle size={24} weight="bold" className="text-[#56AA51]" />
           </div>
 
           <div className="flex-1">
@@ -33,11 +33,11 @@ export default function HeroFloatingCard() {
 
             <div className="mt-4 flex gap-3">
               <div className="flex-1">
-                <div className="text-lg font-black text-[#4CAF50]">2.3x</div>
+                <div className="text-lg font-black text-[#56AA51]">2.3x</div>
                 <div className="text-xs text-[#4b5563] dark:text-white/60">Lead conversion</div>
               </div>
               <div className="flex-1">
-                <div className="text-lg font-black text-[#008C9E]">94+</div>
+                <div className="text-lg font-black text-[#0C7684]">94+</div>
                 <div className="text-xs text-[#4b5563] dark:text-white/60">Performance</div>
               </div>
             </div>

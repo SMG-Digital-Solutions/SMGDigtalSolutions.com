@@ -51,7 +51,7 @@ export default function ServiceFocus({ categories }: ServiceFocusProps) {
                   const Icon = ICON_MAP[service.iconKey];
                   return (
                     <motion.article key={service.id} variants={itemVariants} className="p-1">
-                      <div className="mb-4 inline-flex text-[#008C9E] dark:text-[#4CAF50]">
+                      <div className="mb-4 inline-flex text-[#0C7684] dark:text-[#56AA51]">
                         {Icon && <Icon size={20} weight="bold" />}
                       </div>
                       <h4 className="text-lg font-semibold text-[#121212] dark:text-[#F7F7F7]">{service.title}</h4>
@@ -86,7 +86,7 @@ export default function ServiceFocus({ categories }: ServiceFocusProps) {
                         className="rounded-xl border border-black/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
                       >
                         <div className="flex items-center gap-2">
-                          {Icon && <Icon size={16} weight="bold" className="text-[#008C9E] dark:text-[#4CAF50]" />}
+                          {Icon && <Icon size={16} weight="bold" className="text-[#0C7684] dark:text-[#56AA51]" />}
                           <span className="text-sm font-bold text-[#121212] dark:text-[#F7F7F7]">{service.title}</span>
                         </div>
                         <p className="mt-1.5 text-xs leading-5 text-[#4b5563] dark:text-[#d5dde4]">

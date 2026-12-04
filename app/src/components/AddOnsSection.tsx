@@ -29,15 +29,15 @@ function AddonCard({ item }: { item: AddOnItemContent }) {
       className="addon-card relative isolate h-full rounded-2xl p-[1.5px]"
     >
       <span className="addon-ring" aria-hidden="true" />
-      <article className="relative z-[1] flex h-full flex-col rounded-[calc(1rem-1.5px)] border border-black/10 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-[0_20px_45px_rgba(0,140,158,0.18)] dark:border-white/10 dark:bg-[#122435] dark:hover:shadow-[0_20px_45px_rgba(76,175,80,0.16)]">
-        <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#008C9E]/10 text-[#008C9E] dark:bg-[#4CAF50]/10 dark:text-[#4CAF50]">
+      <article className="relative z-[1] flex h-full flex-col rounded-[calc(1rem-1.5px)] border border-black/10 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-[0_20px_45px_rgba(12,118,132,0.18)] dark:border-white/10 dark:bg-[#122435] dark:hover:shadow-[0_20px_45px_rgba(86,170,81,0.16)]">
+        <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0C7684]/10 text-[#0C7684] dark:bg-[#56AA51]/10 dark:text-[#56AA51]">
           <Icon size={22} weight="bold" />
         </div>
 
         <h4 className="text-lg font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">{item.name}</h4>
 
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-2xl font-black text-[#008C9E] dark:text-[#4CAF50]">{item.price}</span>
+          <span className="text-2xl font-black text-[#0C7684] dark:text-[#56AA51]">{item.price}</span>
           {item.unit === 'MONTHLY' && (
             <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#4b5563] dark:bg-white/10 dark:text-[#d5dde4]">
               /mo
@@ -88,7 +88,7 @@ export default function AddOnsSection({ categories }: AddOnsSectionProps) {
                   transition={{ duration: 0.4, ease: 'easeOut' }}
                   className="mb-4 flex items-center gap-2"
                 >
-                  <CategoryIcon size={20} weight="bold" className="text-[#008C9E] dark:text-[#4CAF50]" />
+                  <CategoryIcon size={20} weight="bold" className="text-[#0C7684] dark:text-[#56AA51]" />
                   <h3 className="text-lg font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
                     {category.title}
                   </h3>
@@ -130,11 +130,11 @@ export default function AddOnsSection({ categories }: AddOnsSectionProps) {
                         className="rounded-xl border border-black/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5"
                       >
                         <div className="flex items-center gap-2">
-                          <ItemIcon size={16} weight="bold" className="text-[#008C9E] dark:text-[#4CAF50]" />
+                          <ItemIcon size={16} weight="bold" className="text-[#0C7684] dark:text-[#56AA51]" />
                           <span className="text-sm font-bold text-[#121212] dark:text-[#F7F7F7]">{item.name}</span>
                         </div>
                         <div className="mt-1.5 flex items-baseline gap-1.5">
-                          <span className="text-lg font-black text-[#008C9E] dark:text-[#4CAF50]">{item.price}</span>
+                          <span className="text-lg font-black text-[#0C7684] dark:text-[#56AA51]">{item.price}</span>
                           {item.unit !== 'QUOTE' && (
                             <span className="text-[10px] font-semibold uppercase tracking-wide text-[#4b5563] dark:text-[#d5dde4]">
                               {item.unit === 'MONTHLY' ? '/mo' : 'one-time'}

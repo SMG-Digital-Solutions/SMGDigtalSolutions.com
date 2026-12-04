@@ -47,7 +47,7 @@ function OfferCard({ offer }: { offer: Offer }) {
       className="flex h-full flex-col rounded-[1.5rem] bg-white/65 p-6 dark:bg-[#122435]/75"
     >
       <h3 className="text-lg font-black tracking-tight text-[#0f172a] dark:text-[#F7F7F7]">{offer.name}</h3>
-      <p className="mt-1 text-2xl font-black text-[#008C9E] dark:text-[#4CAF50]">{offer.price}</p>
+      <p className="mt-1 text-2xl font-black text-[#0C7684] dark:text-[#56AA51]">{offer.price}</p>
       <p className="mt-3 flex-1 text-sm leading-6 text-[#334155] dark:text-[#cbd5e1]">{offer.description}</p>
       <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#4b5563] dark:text-[#d5dde4]">
         Best for: {offer.bestFor}
@@ -60,7 +60,7 @@ function OfferCard({ offer }: { offer: Offer }) {
             summaryLines: [offer.description],
           })
         }
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#008C9E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006a73] dark:bg-[#4CAF50] dark:text-[#03253B] dark:hover:bg-[#379d55]"
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#0C7684] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
         data-cta={`audit-offer-${offer.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
       >
         Book this
