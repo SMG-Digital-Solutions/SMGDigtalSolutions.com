@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -12,24 +12,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^4.0.0",
-    "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/tailwind": "^6.0.2",
-    "@critters-rs/astro": "^1.2.0",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@phosphor-icons/react": "^2.1.10",
-    "@types/react": "^18.3.31",
-    "@types/react-dom": "^18.3.7",
-    "astro": "^5.16.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^7.4.14",
     "autoprefixer": "^10.5.2",
     "framer-motion": "^12.42.2",
     "postcss": "^8.5.16",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "tailwindcss": "^3.4.17",
-    "vite-plugin-compression2": "^2.5.3"
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.11",
+    "@astrojs/check": "^0.9.12",
     "@netlify/edge-functions": "^3.0.8",
     "typescript": "^5.9.3"
   }

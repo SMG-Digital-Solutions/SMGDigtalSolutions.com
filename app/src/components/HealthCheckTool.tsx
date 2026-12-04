@@ -10,10 +10,12 @@ const GENERIC_UNLOCK_ERROR = "We couldn't send your results. Please try again, o
 
 type Step = 'url' | 'teaser' | 'sent';
 
+// Light-mode shades are darkened to pass WCAG AA (4.5:1) on the white card
+// and on the badges' tinted backgrounds; dark mode keeps the brighter ones.
 function scoreColor(score: number): string {
-  if (score >= 70) return 'text-[#56AA51]';
-  if (score >= 40) return 'text-[#e0a527]';
-  return 'text-[#e05252]';
+  if (score >= 70) return 'text-[#367033] dark:text-[#56AA51]';
+  if (score >= 40) return 'text-[#8A5F0C] dark:text-[#e0a527]';
+  return 'text-[#B83737] dark:text-[#e05252]';
 }
 
 function scoreLabel(score: number): string {
@@ -24,9 +26,9 @@ function scoreLabel(score: number): string {
 }
 
 function scoreBadgeClasses(score: number): string {
-  if (score >= 70) return 'bg-[#56AA51]/15 text-[#2f9e44] dark:bg-[#56AA51]/20 dark:text-[#56AA51]';
-  if (score >= 40) return 'bg-[#e0a527]/15 text-[#a3720f] dark:bg-[#e0a527]/20 dark:text-[#e0a527]';
-  return 'bg-[#e05252]/15 text-[#c23c3c] dark:bg-[#e05252]/20 dark:text-[#e05252]';
+  if (score >= 70) return 'bg-[#56AA51]/15 text-[#367033] dark:bg-[#56AA51]/20 dark:text-[#56AA51]';
+  if (score >= 40) return 'bg-[#e0a527]/15 text-[#8A5F0C] dark:bg-[#e0a527]/20 dark:text-[#e0a527]';
+  return 'bg-[#e05252]/15 text-[#B83737] dark:bg-[#e05252]/20 dark:text-[#e05252]';
 }
 
 /**
@@ -211,7 +213,7 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
       {step === 'sent' && (
         <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-black/10 bg-white/80 p-8 text-center dark:border-white/10 dark:bg-[#1A2B3C]/70">
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#56AA51]/20">
-            <EnvelopeSimple size={28} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+            <EnvelopeSimple size={28} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
           </div>
           <p role="status" className="text-base font-semibold text-[#121212] dark:text-[#F7F7F7]">
             Your results are on their way!

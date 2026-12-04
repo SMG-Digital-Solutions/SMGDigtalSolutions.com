@@ -1,20 +1,33 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
-import critters from '@critters-rs/astro';
 import sitemap from '@astrojs/sitemap';
-import { compression } from 'vite-plugin-compression2';
 
+// Upgraded from Astro 5 to Astro 7 (Dec 2026) to clear security advisories.
+// What changed in this file, and why:
+// - Tailwind (v3) now runs through PostCSS (postcss.config.cjs, which already
+//   existed) instead of the @astrojs/tailwind integration, which only
+//   supports Astro 3-5. global.css already has the @tailwind directives,
+//   which is what `applyBaseStyles: false` relied on, so output is the same.
+// - @critters-rs/astro (critical-CSS inlining) removed: it only supports
+//   Astro 4-5. `inlineStylesheets: 'auto'` below still inlines small
+//   stylesheets into the page.
+// - vite-plugin-compression2 removed: it wrote .gz/.br copies of each file,
+//   but Netlify compresses responses itself and doesn't serve those copies.
+// - Vite build overrides (`minify: 'esbuild'`, rollup `manualChunks`)
+//   removed: Astro 7 uses Vite 8, which has its own default minifier and
+//   chunking; the old options no longer apply the same way.
 export default defineConfig({
   // Powers Astro.site, used for the canonical <link> in Layout.astro — a
   // static build has no request context to infer the real origin from
   // otherwise.
   site: 'https://smgdigitalsolutions.com',
+  // Astro 7 changed the default to 'jsx', which drops whitespace between
+  // inline elements (e.g. "<b>a</b> <i>b</i>" renders as "ab"). Keep the
+  // Astro 5 behavior so no text on the site runs together.
+  compressHTML: true,
   integrations: [
     react(),
-    tailwind({ applyBaseStyles: false }),
-    critters(),
     sitemap({
       // /subscribe/[slug] pages are personal "link in bio" share links
       // (see src/pages/subscribe/[slug].astro) — real, live pages, but not
@@ -23,21 +36,6 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [
-      compression({ algorithm: 'gzip' }),
-      compression({ algorithm: 'brotliCompress' }),
-    ],
-    build: {
-      minify: 'esbuild',
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'framer-motion': ['framer-motion'],
-            'react-vendor': ['react', 'react-dom'],
-          },
-        },
-      },
-    },
     ssr: {
       noExternal: ['framer-motion'],
     },
