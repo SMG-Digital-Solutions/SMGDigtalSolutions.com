@@ -60,7 +60,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
 
-  const dialogRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const triggerElementRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -223,7 +223,7 @@ export default function SignupPopup({ form }: { form: SignupFormContent | null }
                 {showSuccess ? (
                   <div role="status" className="mt-4 flex flex-col items-center py-6 text-center">
                     <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
-                      <EnvelopeSimple size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+                      <EnvelopeSimple size={32} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
                     </div>
                     <p className="text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
                       You&apos;re on the list! Keep an eye on your inbox.

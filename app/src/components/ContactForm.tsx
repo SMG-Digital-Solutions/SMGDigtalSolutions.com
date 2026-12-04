@@ -164,7 +164,7 @@ export default function ContactForm() {
           <div className="w-full max-w-md rounded-[2rem] border border-black/10 bg-white p-8 shadow-lg dark:border-white/10 dark:bg-[#1A2B3C]">
             <div className="text-center">
               <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
-                <CheckCircle size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+                <CheckCircle size={32} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
               </div>
               <h3 id="contact-success-heading" className="text-2xl font-black text-[#121212] dark:text-[#F7F7F7]">
                 Message Sent!

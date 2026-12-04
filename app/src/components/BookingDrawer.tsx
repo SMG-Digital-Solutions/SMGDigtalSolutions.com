@@ -250,7 +250,7 @@ export default function BookingDrawer() {
               {showSuccess ? (
                 <div role="status" className="mt-6 flex flex-1 flex-col items-center justify-center text-center">
                   <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#56AA51]/20">
-                    <CalendarCheck size={32} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+                    <CalendarCheck size={32} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
                   </div>
                   <p className="text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
                     {payload.isDemoRequest

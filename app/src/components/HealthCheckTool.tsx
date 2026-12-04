@@ -211,7 +211,7 @@ export default function HealthCheckTool({ form, hideHeader = false }: HealthChec
       {step === 'sent' && (
         <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-black/10 bg-white/80 p-8 text-center dark:border-white/10 dark:bg-[#1A2B3C]/70">
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#56AA51]/20">
-            <EnvelopeSimple size={28} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+            <EnvelopeSimple size={28} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
           </div>
           <p role="status" className="text-base font-semibold text-[#121212] dark:text-[#F7F7F7]">
             Your results are on their way!

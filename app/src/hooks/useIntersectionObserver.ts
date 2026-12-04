@@ -7,13 +7,14 @@ interface UseIntersectionObserverOptions {
   onIntersectionChange?: (isInView: boolean) => void;
 }
 
-export function useIntersectionObserver(
+/** T is the element the ref is attached to (a <div> by default). */
+export function useIntersectionObserver<T extends HTMLElement = HTMLDivElement>(
   options: UseIntersectionObserverOptions = {}
 ): {
-  ref: React.RefObject<HTMLElement>;
+  ref: React.RefObject<T | null>;
   isInView: boolean;
 } {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<T>(null);
   const [isInView, setIsInView] = useState(false);
   const hasTriggeredRef = useRef(false);
 
