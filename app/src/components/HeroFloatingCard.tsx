@@ -26,9 +26,9 @@ export default function HeroFloatingCard() {
           </div>
 
           <div className="flex-1">
-            <h3 className="text-sm font-bold text-[#121212] dark:text-white">AI-Powered Architecture</h3>
+            <h3 className="text-sm font-bold text-[#121212] dark:text-white">AI-assisted, designer-finished</h3>
             <p className="mt-1 text-xs leading-5 text-[#4b5563] dark:text-white/70">
-              Intelligent design patterns that adapt to your visitors' behavior.
+              Built fast with AI, then refined and checked by hand.
             </p>
 
             {/* No numbers here unless they come from real, measured client
