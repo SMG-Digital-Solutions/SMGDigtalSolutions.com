@@ -31,15 +31,11 @@ export default function HeroFloatingCard() {
               Intelligent design patterns that adapt to your visitors' behavior.
             </p>
 
-            <div className="mt-4 flex gap-3">
-              <div className="flex-1">
-                <div className="text-lg font-black text-[#56AA51]">2.3x</div>
-                <div className="text-xs text-[#4b5563] dark:text-white/60">Lead conversion</div>
-              </div>
-              <div className="flex-1">
-                <div className="text-lg font-black text-[#0C7684]">94+</div>
-                <div className="text-xs text-[#4b5563] dark:text-white/60">Performance</div>
-              </div>
+            {/* No numbers here unless they come from real, measured client
+                results (SMG honesty rules). */}
+            <div className="mt-4">
+              <div className="text-lg font-black text-[#0C7684] dark:text-[#56AA51]">Mobile-first</div>
+              <div className="text-xs text-[#4b5563] dark:text-white/60">Designed for phones first, then scaled up</div>
             </div>
           </div>
         </div>
