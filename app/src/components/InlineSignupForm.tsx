@@ -51,7 +51,7 @@ export default function InlineSignupForm({ form }: { form: SignupFormContent | n
 
       {showSuccess ? (
         <div role="status" className="mt-5 flex items-center gap-2 text-sm text-[#4b5563] dark:text-[#d5dde4]">
-          <EnvelopeSimple size={18} weight="bold" className="text-[#56AA51]" aria-hidden="true" />
+          <EnvelopeSimple size={18} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
           You&apos;re on the list! Keep an eye on your inbox.
         </div>
       ) : (
