@@ -20,11 +20,12 @@ const NEED_OPTIONS = [
   'Something else',
 ];
 const BUSINESS_OPTIONS = [
-  'Home services',
+  'Home services & contractors',
   'Beauty & wellness',
+  'Restaurant or bar',
+  'Tours, charters & attractions',
+  'Real estate & vacation rentals',
   'Local shop or retail',
-  'Restaurant or food',
-  'Professional services',
   'Something else',
 ];
 const TIMING_OPTIONS = ['ASAP', 'Within 2 weeks', 'Within a month', '1–3 months', '3+ months', 'Just exploring'];
