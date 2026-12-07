@@ -29,6 +29,12 @@ export interface SubmitLeadInput {
   /** Free-form context, e.g. selected plan or a quote calculator summary. */
   context?: string;
   isDemoRequest?: boolean;
+  /**
+   * Honeypot value from a hidden "company" input, if the form has one.
+   * Real visitors leave it empty; the admin API silently drops any
+   * submission where it's filled in.
+   */
+  company?: string;
 }
 
 /**
@@ -40,10 +46,9 @@ export async function submitLead(input: SubmitLeadInput): Promise<void> {
   const response = await fetch(LEADS_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    // `company` is a honeypot field the admin API checks — always empty
-    // here since this helper is only ever called from a real submit
-    // handler, never from a bot filling out every field it can find.
-    body: JSON.stringify({ ...input, company: '' }),
+    // `company` is the honeypot field the admin API checks. Forms with a
+    // hidden "company" input pass its value; others send it empty.
+    body: JSON.stringify({ ...input, company: input.company ?? '' }),
   });
 
   if (!response.ok) {
