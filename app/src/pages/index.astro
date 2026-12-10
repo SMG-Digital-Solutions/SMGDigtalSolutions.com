@@ -222,7 +222,7 @@ const clientLogos = [
         </section>
       )}
 
-      {content.faqs.length > 0 && <FaqSection faqs={content.faqs} />}
+      {content.faqs.length > 0 && <FaqSection faqs={content.faqs.slice(0, 6)} showAllLink />}
     </main>
 
     <Footer />

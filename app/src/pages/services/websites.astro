@@ -4,6 +4,8 @@ import { ArrowLeft, CheckCircle } from '@phosphor-icons/react';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import logo from '../../assets/Logo-Removed-Background.svg';
+import FaqSection from '../../components/FaqSection.astro';
+import { getSiteContent, websitesFaqs } from '../../lib/content';
 
 const WHATS_INCLUDED = [
   { title: 'Custom responsive design', description: "Built for your business, not a reused template — mobile-first from the start." },
@@ -21,28 +23,9 @@ const HOW_IT_RUNS = [
   { step: '4', title: 'Launch', description: 'Balance due at launch. Your site goes live, and the post-launch fix window starts.' },
 ];
 
-const FAQ = [
-  {
-    question: 'How long does a site take?',
-    answer: '7 days or less for most builds. You get a live preview link early so you can watch it come together.',
-  },
-  {
-    question: 'What do you need from me to start?',
-    answer: 'Your logo, photos, your copy (we can help shape it), and someone who can approve things quickly. Fast feedback keeps the 7-day timeline on track.',
-  },
-  {
-    question: 'Do I own my site?',
-    answer: "Your domain and accounts are registered in your own name from day one. One-time builds are yours at launch. On a monthly plan, you can buy out your plan, and once it's yours you get a full handover of your site and content.",
-  },
-  {
-    question: 'What are your payment terms?',
-    answer: "One-time builds: 50% deposit to start, balance at launch. Website Plans (Starter and Pro): billed monthly in advance, with a 12-month minimum term. Care Plans (Essential Maintenance and Growth & Performance): month to month, cancel with 30 days' notice.",
-  },
-  {
-    question: 'What happens during hurricane season?',
-    answer: 'Your site is cloud-hosted, so it stays up even when your area loses power, anywhere in Florida or the Caribbean. If a storm knocks out your power during a build, your timeline pauses with no penalty.',
-  },
-];
+// FAQs come from the admin's FAQ manager ("Show on: Websites page"),
+// in the Websites page's own order.
+const faqs = websitesFaqs(await getSiteContent());
 
 const PAIRS_WELL_WITH = [
   { title: 'Brand Kit', description: 'Logo, colors, fonts, and a one-page brand guide.' },
@@ -160,23 +143,10 @@ const PAIRS_WELL_WITH = [
         </div>
       </section>
 
-      {/* 7. Short FAQ */}
-      <section class="shell pb-12 sm:pb-16">
-        <div class="mx-auto max-w-3xl">
-          <h2 class="text-center text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Questions about building with us</h2>
-          <div class="mt-6 space-y-3">
-            {FAQ.map((item) => (
-              <details class="group rounded-2xl border border-black/10 bg-white/80 px-5 py-4 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-[#121212] marker:content-none dark:text-[#F7F7F7]">
-                  {item.question}
-                  <span aria-hidden="true" class="shrink-0 text-xl font-normal text-[#0C7684] transition-transform duration-200 group-open:rotate-45 dark:text-[#56AA51]">+</span>
-                </summary>
-                <p class="mt-3 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 7. Short FAQ (from the admin) */}
+      {faqs.length > 0 && (
+        <FaqSection faqs={faqs} id="websites-faq" heading="Questions about building with us" showAllLink />
+      )}
 
       {/* 8. Pairs well with */}
       <section class="shell pb-12 sm:pb-16">
