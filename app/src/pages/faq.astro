@@ -1,0 +1,83 @@
+---
+/**
+ * Every published FAQ from the admin's FAQ manager, in admin order, plus
+ * FAQPage structured data. This is the only page that carries FAQPage
+ * markup, so the same questions aren't marked up twice across the site.
+ */
+import { Image } from 'astro:assets';
+import { ArrowLeft } from '@phosphor-icons/react';
+import Layout from '../layouts/Layout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/Logo-Removed-Background.svg';
+import { getSiteContent } from '../lib/content';
+
+const { allFaqs } = await getSiteContent();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout
+  title="FAQ | SMG Digital Solutions"
+  description="Answers to common questions about getting a website with SMG Digital Solutions: timelines, what we need from you, ownership, payment terms and more."
+>
+  {allFaqs.length > 0 && (
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
+  <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
+    <header class="w-full">
+      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary">
+        <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
+          <a href="/" class="flex items-center gap-4">
+            <div class="flex h-12 max-w-[190px] items-center">
+              <Image src={logo} alt="SMG Digital Solutions" width={180} height={48} class="h-full w-auto object-contain" />
+            </div>
+          </a>
+          <a
+            href="/"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          >
+            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            Back to home
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {allFaqs.length > 0 ? (
+        <FaqSection faqs={allFaqs} id="all-faqs" heading="Frequently asked questions" headingLevel="h1" />
+      ) : (
+        <section class="shell py-16">
+          <h1 class="text-center text-3xl font-black tracking-tight">Frequently asked questions</h1>
+        </section>
+      )}
+
+      <section class="shell pb-16">
+        <div class="mx-auto max-w-3xl rounded-2xl border border-black/10 bg-white/80 p-6 text-center shadow-sm dark:border-white/10 dark:bg-[#1A2B3C]/70">
+          <h2 class="text-xl font-black tracking-tight">Still have a question?</h2>
+          <p class="mt-2 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
+            Call <a href="tel:407-270-1023" class="font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">407-270-1023</a>
+            or email <a href="mailto:hello@smgdigitalsolutions.com" class="font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">hello@smgdigitalsolutions.com</a>.
+          </p>
+          <a
+            href="/#contact"
+            class="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#56AA51] px-6 text-sm font-bold text-[#03253B] transition hover:brightness-95"
+          >
+            Contact us
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

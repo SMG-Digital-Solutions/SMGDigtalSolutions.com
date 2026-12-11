@@ -8,6 +8,7 @@ SMG Digital Solutions is a web design and digital marketing agency founded by Sa
 
 - [Websites](https://smgdigitalsolutions.com/services/websites): Custom, speed-first websites, one-time builds or managed monthly plans. Live in 7 days or less, with the domain and accounts always in the client's own name.
 - [About](https://smgdigitalsolutions.com/about): Company background and founder story.
+- [FAQ](https://smgdigitalsolutions.com/faq): Answers to common questions about timelines, what clients provide, ownership, payment terms and more.
 
 ## Contact
 

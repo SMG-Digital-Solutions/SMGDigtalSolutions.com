@@ -1,6 +1,6 @@
 /**
  * Build-time fetch of CMS content (Services, Add-Ons, Gallery, Testimonials,
- * Banners) from the companion admin app's public `/api/content` endpoint. Called exactly
+ * Banners, FAQs) from the companion admin app's public `/api/content` endpoint. Called exactly
  * once, at the top of index.astro's frontmatter, which runs in Node during
  * `astro build` — not in the browser, so there's no relative-URL/same-origin
  * shortcut like the client-side lead-submission helper (leadsApi.ts) uses.
@@ -116,6 +116,14 @@ export interface FaqContent {
   answer: string;
 }
 
+/** A published FAQ with where it's shown. Every published FAQ is on /faq. */
+export interface PlacedFaqContent extends FaqContent {
+  showOnHomepage: boolean;
+  showOnWebsites: boolean;
+  /** Order on the Websites page, separate from the main FAQ order. */
+  websitesOrder: number;
+}
+
 export interface SiteContent {
   serviceCategories: ServiceCategoryContent[];
   addOnCategories: AddOnCategoryContent[];
@@ -125,7 +133,10 @@ export interface SiteContent {
     announcement: BannerContent | null;
     pricingCallout: BannerContent | null;
   };
+  /** FAQs marked for the homepage (up to 6), in admin order. */
   faqs: FaqContent[];
+  /** Every published FAQ, in admin order (the /faq page). */
+  allFaqs: PlacedFaqContent[];
   signupForms: {
     popup: SignupFormContent | null;
     inline: SignupFormContent | null;
@@ -142,4 +153,11 @@ export async function getSiteContent(): Promise<SiteContent> {
     );
   }
   return response.json();
+}
+
+/** FAQs marked for the Websites services page, in that page's own order. */
+export function websitesFaqs(content: SiteContent): PlacedFaqContent[] {
+  return content.allFaqs
+    .filter((faq) => faq.showOnWebsites)
+    .sort((a, b) => a.websitesOrder - b.websitesOrder);
 }
