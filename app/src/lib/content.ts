@@ -68,6 +68,13 @@ export const GALLERY_LABEL_TEXT: Record<GalleryLabel, string> = {
   CONCEPT: 'Concept',
 };
 
+/** Link text for a gallery item's live site, by label. */
+export const GALLERY_LINK_TEXT: Record<GalleryLabel, string> = {
+  CLIENT_PROJECT: 'Visit live site',
+  DEMO: 'View live demo',
+  CONCEPT: 'View concept',
+};
+
 export interface GalleryProjectContent {
   id: string;
   title: string;
@@ -182,4 +189,9 @@ export function websitesFaqs(content: SiteContent): PlacedFaqContent[] {
 /** The tag a gallery item shows. Falls back to "Concept" so nothing is ever shown as client work by mistake. */
 export function galleryTag(project: GalleryProjectContent): string {
   return GALLERY_LABEL_TEXT[project.label] ?? GALLERY_LABEL_TEXT.CONCEPT;
+}
+
+/** The live-site link text for a gallery item (unknown label reads as a concept). */
+export function galleryLinkText(project: GalleryProjectContent): string {
+  return GALLERY_LINK_TEXT[project.label] ?? GALLERY_LINK_TEXT.CONCEPT;
 }

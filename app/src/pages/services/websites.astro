@@ -13,7 +13,9 @@ import logo from '../../assets/Logo-Removed-Background.svg';
 import sculptivatedDesktop from '../../assets/websites/sculptivated-desktop.png';
 import sculptivatedPhone from '../../assets/websites/sculptivated-phone.png';
 import vjdizzPhone from '../../assets/websites/vjdizz-phone.png';
+import { galleryImageSize, type ImageSize } from '../../lib/galleryImage';
 import {
+  galleryLinkText,
   getSiteContent,
   websitesFaqs,
   type GalleryProjectContent,
@@ -34,6 +36,13 @@ const moreClient: GalleryProjectContent | undefined = clientProjects[1];
 const moreDemo: GalleryProjectContent | undefined = demos[0];
 
 const isProBono = (p: GalleryProjectContent) => /pro bono/i.test(p.summary);
+
+// Each screenshot's real size decides its frame (wide: laptop, tall: phone)
+// and keeps the whole image visible with no layout shift.
+const [featuredSize, moreClientSize, moreDemoSize] = await Promise.all(
+  [featured, moreClient, moreDemo].map((p) => (p ? galleryImageSize(p.imageUrl) : Promise.resolve(null))),
+);
+const isTall = (size: ImageSize | null) => size !== null && size.height > size.width;
 
 // Only show a testimonial on the featured project when it's clearly about
 // that project (its title/company names it), so a quote is never attached
@@ -290,9 +299,15 @@ const PHONE_HREF = 'tel:+14072701023';
 
           <div class="mt-10 grid gap-6 min-[860px]:grid-cols-2">
             <div class="flex items-center justify-center rounded-3xl bg-[#CDB68C] px-[8%] py-12">
-              <LaptopFrame variant="full" class="w-full">
-                <GalleryShot project={featured} widths={[480, 768, 1100]} sizes="(min-width: 860px) 42vw, 80vw" />
-              </LaptopFrame>
+              {isTall(featuredSize) ? (
+                <PhoneFrame class="w-full max-w-[300px]">
+                  <GalleryShot project={featured} size={featuredSize} widths={[300, 450, 600]} sizes="300px" />
+                </PhoneFrame>
+              ) : (
+                <LaptopFrame variant="full" class="w-full">
+                  <GalleryShot project={featured} size={featuredSize} widths={[480, 768, 1100]} sizes="(min-width: 860px) 42vw, 80vw" />
+                </LaptopFrame>
+              )}
             </div>
 
             <article class="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10 min-[860px]:p-10">
@@ -344,33 +359,36 @@ const PHONE_HREF = 'tel:+14072701023';
                 Demos are sample sites built to show what we can do for a business type. They are not client projects.
               </p>
               <div class="mt-8 grid gap-6 min-[860px]:grid-cols-[2fr_1fr]">
-                {moreClient && (
-                  <article class="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10">
-                    <LaptopFrame variant="full" class="mx-[5%]">
-                      <GalleryShot project={moreClient} widths={[480, 768, 1000]} sizes="(min-width: 860px) 54vw, 85vw" />
-                    </LaptopFrame>
-                    <span class="mt-8 self-start rounded-full border-2 border-[#367033] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#367033] dark:border-[#56AA51] dark:text-[#56AA51]">Client build</span>
-                    <h4 class="mt-3 text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{moreClient.title}</h4>
-                    <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{moreClient.summary}</p>
-                    <a href={moreClient.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">
-                      Visit the live site <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
-                      <span class="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </article>
-                )}
-                {moreDemo && (
-                  <article class="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10">
-                    <PhoneFrame class="mx-auto w-full max-w-[300px]">
-                      <GalleryShot project={moreDemo} phone widths={[300, 450, 600]} sizes="300px" />
-                    </PhoneFrame>
-                    <span class="mt-8 self-start rounded-full border-2 border-[#8A5D0B] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#8A5D0B] dark:border-[#CDB68C] dark:text-[#CDB68C]">Demo</span>
-                    <h4 class="mt-3 text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{moreDemo.title}</h4>
-                    <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{moreDemo.summary}</p>
-                    <a href={moreDemo.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">
-                      See the demo <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
-                      <span class="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </article>
+                {[
+                  { project: moreClient, size: moreClientSize, wide: true },
+                  { project: moreDemo, size: moreDemoSize, wide: false },
+                ].map(({ project, size, wide }) =>
+                  project && (
+                    <article class:list={['flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10', !moreClient || !moreDemo ? 'min-[860px]:col-span-2' : '']}>
+                      <div class="flex flex-1 items-center justify-center">
+                        {isTall(size) ? (
+                          <PhoneFrame class="w-full max-w-[300px]">
+                            <GalleryShot project={project} size={size} widths={[300, 450, 600]} sizes="300px" />
+                          </PhoneFrame>
+                        ) : (
+                          <LaptopFrame variant="full" class="mx-[5%] w-full">
+                            <GalleryShot project={project} size={size} widths={[480, 768, 1000]} sizes={wide ? '(min-width: 860px) 54vw, 85vw' : '(min-width: 860px) 27vw, 85vw'} />
+                          </LaptopFrame>
+                        )}
+                      </div>
+                      {project.label === 'CLIENT_PROJECT' ? (
+                        <span class="mt-8 self-start rounded-full border-2 border-[#367033] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#367033] dark:border-[#56AA51] dark:text-[#56AA51]">Client build</span>
+                      ) : (
+                        <span class="mt-8 self-start rounded-full border-2 border-[#8A5D0B] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#8A5D0B] dark:border-[#CDB68C] dark:text-[#CDB68C]">Demo</span>
+                      )}
+                      <h4 class="mt-3 text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{project.title}</h4>
+                      <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{project.summary}</p>
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">
+                        {galleryLinkText(project)} <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
+                        <span class="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </article>
+                  ),
                 )}
               </div>
             </div>

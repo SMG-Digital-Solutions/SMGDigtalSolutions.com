@@ -1,23 +1,23 @@
 ---
 /**
- * A Gallery screenshot from the admin. Cloudinary uploads go through Astro's
- * image pipeline at build time (resized, AVIF/WebP, width/height set).
- * Older items whose image lives in this site's public/ folder are shown
- * as-is, since Astro can't optimize a public path string.
+ * A whole Gallery screenshot from the admin, never cropped. Cloudinary
+ * uploads go through Astro's image pipeline at build time (resized,
+ * AVIF/WebP, real width/height). Older items whose image lives in this
+ * site's public/ folder are shown as-is, with their real size passed in.
  */
 import { Picture } from 'astro:assets';
 import type { GalleryProjectContent } from '../../lib/content';
+import type { ImageSize } from '../../lib/galleryImage';
 
 interface Props {
   project: GalleryProjectContent;
+  /** Real pixel size (from galleryImageSize), used for public/ images. */
+  size: ImageSize | null;
   widths: number[];
   sizes: string;
-  /** Show the top of the image in a phone-shaped box (for a phone frame). */
-  phone?: boolean;
 }
-const { project, widths, sizes, phone = false } = Astro.props;
+const { project, size, widths, sizes } = Astro.props;
 const remote = /^https?:\/\//.test(project.imageUrl);
-const fit = phone ? 'aspect-[9/19.5] w-full object-cover object-top' : '';
 ---
 
 {remote ? (
@@ -30,16 +30,14 @@ const fit = phone ? 'aspect-[9/19.5] w-full object-cover object-top' : '';
     alt={project.imageAlt}
     loading="lazy"
     decoding="async"
-    class={fit}
   />
 ) : (
   <img
     src={project.imageUrl}
     alt={project.imageAlt}
-    width={phone ? 390 : 1600}
-    height={phone ? 845 : 1000}
+    width={size?.width ?? 1600}
+    height={size?.height ?? 1000}
     loading="lazy"
     decoding="async"
-    class={fit}
   />
 )}

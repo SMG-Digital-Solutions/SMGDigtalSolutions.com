@@ -5,7 +5,12 @@ import { ArrowSquareOut, CaretLeft, CaretRight, Wrench } from '@phosphor-icons/r
 interface Project {
   title: string;
   type: string;
+  /** Link text by label: "Visit live site" / "View live demo" / "View concept". */
+  linkText: string;
   image: string;
+  /** The screenshot's real size, read at build time (null if unknown). */
+  imageWidth: number | null;
+  imageHeight: number | null;
   imageAlt: string;
   summary: string;
   highlights: string[];
@@ -23,6 +28,47 @@ const slideVariants = {
   center: { x: 0, opacity: 1 },
   exit: (direction: number) => ({ x: direction > 0 ? -48 : 48, opacity: 0 }),
 };
+
+/**
+ * The whole screenshot, never cropped: a wide screenshot sits in a simple
+ * browser frame, a tall one in a phone frame, each at its natural aspect
+ * ratio inside a fixed-height neutral panel (so the page doesn't jump as
+ * slides change). width/height come from the real image to avoid layout shift.
+ */
+function ProjectShot({ project }: { project: Project }) {
+  const hasSize = project.imageWidth !== null && project.imageHeight !== null;
+  const portrait = hasSize && project.imageHeight! > project.imageWidth!;
+  const img = (
+    <img
+      src={project.image}
+      alt={project.imageAlt}
+      width={project.imageWidth ?? undefined}
+      height={project.imageHeight ?? undefined}
+      loading="lazy"
+      decoding="async"
+      className={`block h-auto w-auto max-w-full object-contain ${
+        portrait ? 'max-h-[calc(var(--shot-h)-4rem)] rounded-[1.1rem]' : 'max-h-[calc(var(--shot-h)-4.5rem)]'
+      }`}
+    />
+  );
+
+  return (
+    <div className="flex h-[var(--shot-h)] items-center justify-center bg-[#E9EEF2] p-6 [--shot-h:300px] dark:bg-[#0b1824] sm:[--shot-h:380px] lg:h-full lg:min-h-[var(--shot-h)] lg:[--shot-h:440px]">
+      {portrait ? (
+        <div className="max-h-full rounded-[1.6rem] bg-[#1C1F24] p-1.5 shadow-lg">{img}</div>
+      ) : (
+        <div className="max-h-full max-w-full overflow-hidden rounded-xl bg-[#1C1F24] shadow-lg">
+          <div className="flex h-6 items-center gap-1.5 px-3" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-white/25" />
+            <span className="h-2 w-2 rounded-full bg-white/25" />
+            <span className="h-2 w-2 rounded-full bg-white/25" />
+          </div>
+          {img}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ProjectsCarousel({ projects, intervalMs = 6000 }: ProjectsCarouselProps) {
   const [[index, direction], setSlide] = useState<[number, number]>([0, 0]);
@@ -77,19 +123,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               className="overflow-hidden rounded-[1.5rem] border border-black/10 bg-[#f9fbfc] shadow-sm dark:border-white/10 dark:bg-[#112638]"
             >
               <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
-                <div className="relative min-h-[220px] bg-[#0f2233]">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0b1b2a]/70 via-transparent to-transparent"
-                  />
-                </div>
+                <ProjectShot project={project} />
 
                 <div className="flex flex-col gap-5 p-6">
                   <div className="space-y-2">
@@ -138,7 +172,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
                     >
-                      View Live Demo
+                      {project.linkText}
                       <span className="sr-only"> for {project.title} (opens in a new tab)</span>
                       <ArrowSquareOut size={17} weight="bold" aria-hidden="true" />
                     </a>
@@ -155,7 +189,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               type="button"
               aria-label="Previous project"
               onClick={() => goTo(index - 1, -1)}
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
+              className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
             >
               <CaretLeft size={18} weight="bold" aria-hidden="true" />
             </button>
@@ -163,7 +197,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               type="button"
               aria-label="Next project"
               onClick={() => goTo(index + 1, 1)}
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
+              className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
             >
               <CaretRight size={18} weight="bold" aria-hidden="true" />
             </button>

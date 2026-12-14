@@ -1,7 +1,8 @@
 ---
 import ScrollRevealStagger from './ScrollRevealStagger';
 import ProjectsCarousel from './ProjectsCarousel';
-import { galleryTag, type GalleryProjectContent } from '../lib/content';
+import { galleryLinkText, galleryTag, type GalleryProjectContent } from '../lib/content';
+import { galleryImageSize, resizedGalleryImage } from '../lib/galleryImage';
 
 interface Props {
   projects: GalleryProjectContent[];
@@ -12,17 +13,27 @@ const { projects: cmsProjects } = Astro.props;
 // ProjectsCarousel's own prop shape uses `image`, this content source uses
 // `imageUrl` — mapped here rather than renaming the carousel's prop, since
 // it's the more established name across that component's internals.
-const projects = cmsProjects.map((project) => ({
-  title: project.title,
-  // The tag comes from the fixed admin label (Client Project / Demo / Concept).
-  type: galleryTag(project),
-  image: project.imageUrl,
-  imageAlt: project.imageAlt,
-  summary: project.summary,
-  highlights: project.highlights,
-  stack: project.stack,
-  liveUrl: project.liveUrl,
-}));
+// Each screenshot's real size is read at build time so the carousel can show
+// the whole image at its natural aspect ratio (no cropping, no layout shift).
+const projects = await Promise.all(
+  cmsProjects.map(async (project) => {
+    const size = await galleryImageSize(project.imageUrl);
+    return {
+      title: project.title,
+      // The tag comes from the fixed admin label (Client Project / Demo / Concept).
+      type: galleryTag(project),
+      linkText: galleryLinkText(project),
+      image: resizedGalleryImage(project.imageUrl, 1400),
+      imageWidth: size?.width ?? null,
+      imageHeight: size?.height ?? null,
+      imageAlt: project.imageAlt,
+      summary: project.summary,
+      highlights: project.highlights,
+      stack: project.stack,
+      liveUrl: project.liveUrl,
+    };
+  }),
+);
 ---
 
 <section id="projects" class="shell py-8" aria-labelledby="projects-heading">
