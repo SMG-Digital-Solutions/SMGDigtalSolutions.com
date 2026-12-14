@@ -47,13 +47,13 @@ function ProjectShot({ project }: { project: Project }) {
       loading="lazy"
       decoding="async"
       className={`block h-auto w-auto max-w-full object-contain ${
-        portrait ? 'max-h-[calc(var(--shot-h)-4rem)] rounded-[1.1rem]' : 'max-h-[calc(var(--shot-h)-4.5rem)]'
+        portrait ? 'max-h-[calc(var(--shot-h)-2.5rem)] rounded-[1.1rem] sm:max-h-[calc(var(--shot-h)-4rem)]' : 'max-h-[calc(var(--shot-h)-3rem)] sm:max-h-[calc(var(--shot-h)-4.5rem)]'
       }`}
     />
   );
 
   return (
-    <div className="flex h-[var(--shot-h)] items-center justify-center bg-[#E9EEF2] p-6 [--shot-h:300px] dark:bg-[#0b1824] sm:[--shot-h:380px] lg:h-full lg:min-h-[var(--shot-h)] lg:[--shot-h:440px]">
+    <div className="flex h-[var(--shot-h)] items-center justify-center bg-[#E9EEF2] p-3 [--shot-h:240px] dark:bg-[#0b1824] sm:p-6 sm:[--shot-h:380px] lg:h-full lg:min-h-[var(--shot-h)] lg:[--shot-h:440px]">
       {portrait ? (
         <div className="max-h-full rounded-[1.6rem] bg-[#1C1F24] p-1.5 shadow-lg">{img}</div>
       ) : (
@@ -189,7 +189,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               type="button"
               aria-label="Previous project"
               onClick={() => goTo(index - 1, -1)}
-              className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
+              className="absolute -left-5 top-1/2 z-10 hidden lg:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
             >
               <CaretLeft size={18} weight="bold" aria-hidden="true" />
             </button>
@@ -197,12 +197,21 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               type="button"
               aria-label="Next project"
               onClick={() => goTo(index + 1, 1)}
-              className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
+              className="absolute -right-5 top-1/2 z-10 hidden lg:flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#0f3347] shadow-md backdrop-blur transition hover:bg-white dark:border-white/10 dark:bg-[#0f2233]/90 dark:text-white dark:hover:bg-[#0f2233]"
             >
               <CaretRight size={18} weight="bold" aria-hidden="true" />
             </button>
 
             <div className="mt-5 flex items-center justify-center gap-2">
+              {/* Phones and tablets: arrows sit here so they never cover the screenshot. */}
+              <button
+                type="button"
+                aria-label="Previous project"
+                onClick={() => goTo(index - 1, -1)}
+                className="mr-2 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white text-[#0f3347] shadow-sm transition hover:bg-[#f1f5f9] dark:border-white/10 dark:bg-[#0f2233] dark:text-white lg:hidden"
+              >
+                <CaretLeft size={18} weight="bold" aria-hidden="true" />
+              </button>
               {projects.map((p, i) => (
                 <button
                   key={p.liveUrl}
@@ -217,6 +226,14 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                   }`}
                 />
               ))}
+              <button
+                type="button"
+                aria-label="Next project"
+                onClick={() => goTo(index + 1, 1)}
+                className="ml-2 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white text-[#0f3347] shadow-sm transition hover:bg-[#f1f5f9] dark:border-white/10 dark:bg-[#0f2233] dark:text-white lg:hidden"
+              >
+                <CaretRight size={18} weight="bold" aria-hidden="true" />
+              </button>
             </div>
           </>
         )}
