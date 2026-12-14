@@ -23,7 +23,7 @@ const links = [
   {
     href: '/#projects',
     label: 'Projects',
-    ariaLabel: 'Explore project and case study gallery',
+    ariaLabel: 'Explore recent work',
   },
   {
     href: '/#packages',
@@ -37,23 +37,35 @@ const links = [
   },
 ];
 
-export default function Navigation() {
+interface NavigationProps {
+  /**
+   * Collapse to the menu button below 860px instead of 768px. Used by the
+   * Websites page, whose design switches to its phone layout at 860px.
+   */
+  collapseBelow860?: boolean;
+}
+
+export default function Navigation({ collapseBelow860 = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const breakpoint = collapseBelow860 ? 860 : 768;
+  // Literal class strings so Tailwind generates them.
+  const desktopOnly = collapseBelow860 ? 'hidden min-[860px]:flex' : 'hidden md:flex';
+  const mobileOnly = collapseBelow860 ? 'min-[860px]:hidden' : 'md:hidden';
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= breakpoint) {
         setIsOpen(false);
       }
     };
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [breakpoint]);
 
   return (
     <div className="relative flex items-center gap-6">
-      <div className="hidden items-center gap-4 md:flex">
+      <div className={`${desktopOnly} items-center gap-4`}>
         {links.map((link) => (
           <a
             key={link.href}
@@ -70,7 +82,7 @@ export default function Navigation() {
         <ThemeToggle />
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/10 text-white shadow-sm transition hover:bg-white/12 md:hidden"
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/10 text-white shadow-sm transition hover:bg-white/12 ${mobileOnly}`}
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
@@ -83,7 +95,7 @@ export default function Navigation() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="absolute -left-4 -right-4 top-full z-20 mt-3 w-[calc(100%+2rem)] max-w-none flex flex-col gap-3 rounded-[1.25rem] border border-black/10 bg-white/95 p-4 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/95 md:hidden"
+          className={`absolute -left-4 -right-4 top-full z-20 mt-3 w-[calc(100%+2rem)] max-w-none flex flex-col gap-3 rounded-[1.25rem] border border-black/10 bg-white/95 p-4 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/95 ${mobileOnly}`}
         >
           {links.map((link) => (
             <a

@@ -1,0 +1,45 @@
+---
+/**
+ * A Gallery screenshot from the admin. Cloudinary uploads go through Astro's
+ * image pipeline at build time (resized, AVIF/WebP, width/height set).
+ * Older items whose image lives in this site's public/ folder are shown
+ * as-is, since Astro can't optimize a public path string.
+ */
+import { Picture } from 'astro:assets';
+import type { GalleryProjectContent } from '../../lib/content';
+
+interface Props {
+  project: GalleryProjectContent;
+  widths: number[];
+  sizes: string;
+  /** Show the top of the image in a phone-shaped box (for a phone frame). */
+  phone?: boolean;
+}
+const { project, widths, sizes, phone = false } = Astro.props;
+const remote = /^https?:\/\//.test(project.imageUrl);
+const fit = phone ? 'aspect-[9/19.5] w-full object-cover object-top' : '';
+---
+
+{remote ? (
+  <Picture
+    src={project.imageUrl}
+    inferSize
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes={sizes}
+    alt={project.imageAlt}
+    loading="lazy"
+    decoding="async"
+    class={fit}
+  />
+) : (
+  <img
+    src={project.imageUrl}
+    alt={project.imageAlt}
+    width={phone ? 390 : 1600}
+    height={phone ? 845 : 1000}
+    loading="lazy"
+    decoding="async"
+    class={fit}
+  />
+)}

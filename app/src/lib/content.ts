@@ -55,9 +55,24 @@ export interface AddOnCategoryContent {
   items: AddOnItemContent[];
 }
 
+/**
+ * What a Gallery item really is, set in the admin. Only CLIENT_PROJECT is
+ * real client work; demos and concepts are never shown as case studies or
+ * client work.
+ */
+export type GalleryLabel = 'CLIENT_PROJECT' | 'DEMO' | 'CONCEPT';
+
+export const GALLERY_LABEL_TEXT: Record<GalleryLabel, string> = {
+  CLIENT_PROJECT: 'Client Project',
+  DEMO: 'Demo',
+  CONCEPT: 'Concept',
+};
+
 export interface GalleryProjectContent {
   id: string;
   title: string;
+  label: GalleryLabel;
+  /** Legacy text tag; the admin keeps it equal to the label's text. Prefer `label`. */
   type: string;
   imageUrl: string;
   imageAlt: string;
@@ -72,6 +87,8 @@ export interface TestimonialContent {
   authorName: string;
   authorTitle: string | null;
   quoteText: string;
+  /** Optional short line from the quote, shown as the big quote. */
+  highlight: string | null;
   rating: number | null;
   imageUrl: string | null;
   imageAlt: string | null;
@@ -160,4 +177,9 @@ export function websitesFaqs(content: SiteContent): PlacedFaqContent[] {
   return content.allFaqs
     .filter((faq) => faq.showOnWebsites)
     .sort((a, b) => a.websitesOrder - b.websitesOrder);
+}
+
+/** The tag a gallery item shows. Falls back to "Concept" so nothing is ever shown as client work by mistake. */
+export function galleryTag(project: GalleryProjectContent): string {
+  return GALLERY_LABEL_TEXT[project.label] ?? GALLERY_LABEL_TEXT.CONCEPT;
 }

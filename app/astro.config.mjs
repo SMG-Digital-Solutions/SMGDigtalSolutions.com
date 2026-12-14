@@ -22,6 +22,12 @@ export default defineConfig({
   // static build has no request context to infer the real origin from
   // otherwise.
   site: 'https://smgdigitalsolutions.com',
+  // Gallery screenshots uploaded in the admin live on Cloudinary. Allowing
+  // that host lets <Image> download them at build time and serve resized
+  // WebP copies from this site (used on the Websites page's Recent work).
+  image: {
+    domains: ['res.cloudinary.com'],
+  },
   // Astro 7 changed the default to 'jsx', which drops whitespace between
   // inline elements (e.g. "<b>a</b> <i>b</i>" renders as "ab"). Keep the
   // Astro 5 behavior so no text on the site runs together.
