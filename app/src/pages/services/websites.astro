@@ -112,7 +112,7 @@ const PHONE_HREF = 'tel:+14072701023';
   description="Custom, speed-first websites live in 7 days or less: one-time builds or a managed monthly plan, with your domain and accounts always in your name."
 >
   <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
-    <BookingDrawer client:load />
+    <BookingDrawer client:idle />
     <header class="w-full">
       <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary navigation">
         <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
@@ -507,11 +507,18 @@ const PHONE_HREF = 'tel:+14072701023';
 <script>
   // "Book a free audit" opens the site's booking drawer (BookingDrawer.tsx,
   // mounted above). Same event name as openBookingDrawer() in that file.
-  document.querySelectorAll<HTMLButtonElement>('[data-open-booking]').forEach((button) => {
-    button.addEventListener('click', () => {
+  // The drawer loads when the page is idle; a click before then waits for it
+  // (up to 5 seconds) instead of doing nothing.
+  const openDrawer = (waitedMs = 0) => {
+    if (document.documentElement.dataset.bookingDrawerReady === 'true') {
       window.dispatchEvent(
         new CustomEvent('smg:open-booking-drawer', { detail: { context: 'Free website audit' } }),
       );
-    });
+    } else if (waitedMs < 5000) {
+      setTimeout(() => openDrawer(waitedMs + 100), 100);
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-open-booking]').forEach((button) => {
+    button.addEventListener('click', () => openDrawer());
   });
 </script>
