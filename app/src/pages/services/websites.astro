@@ -470,8 +470,15 @@ const PHONE_HREF = 'tel:+14072701023';
         view-timeline: --step block;
         view-timeline-inset: 50% 50%;
       }
+      /* Longhands, and the timeline under its own selector: the build's CSS
+         minifier otherwise folds them into an "animation" shorthand that
+         carries the timeline, which browsers reject. */
       .timeline .marker {
-        animation: smgMarkOn linear none;
+        animation-name: smgMarkOn;
+        animation-timing-function: linear;
+        animation-fill-mode: none;
+      }
+      .timeline .step > .marker {
         animation-timeline: --step;
         animation-range: cover -40px cover calc(100% + 40px);
       }
