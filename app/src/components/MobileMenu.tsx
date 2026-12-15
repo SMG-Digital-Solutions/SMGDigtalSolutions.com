@@ -52,7 +52,7 @@ export default function MobileMenu({ id, isOpen, onClose, links, triggerRef }: M
       // button as its trigger and takes over the scroll lock cleanly.
       if (openBookingAfterClose.current) {
         openBookingAfterClose.current = false;
-        openBookingDrawer({ context: 'Free website audit' });
+        openBookingDrawer({ context: 'Free website audit', isAuditRequest: true });
       }
       return;
     }

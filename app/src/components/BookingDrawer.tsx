@@ -10,12 +10,10 @@ export interface BookingDrawerPayload {
   context?: string;
   summaryLines?: string[];
   /**
-   * Flags this submission as a demo request in the admin app (separate
-   * "Pending Demos" queue + "new demo request" notification, distinct from
-   * a general lead). Set by the "Request your demo today" button
-   * (DemoButton.tsx); also swaps the drawer's own heading copy below.
+   * Set by every "Book a free audit" button. Only changes the drawer's own
+   * wording; the lead itself is saved like any other booking.
    */
-  isDemoRequest?: boolean;
+  isAuditRequest?: boolean;
   /**
    * Flags this submission as a built quote. Its only caller was the
    * interactive quote calculator, removed from the site Nov 30 2026 (no
@@ -98,7 +96,7 @@ export default function BookingDrawer() {
       // same breakdown read-only, as a reference if they clear this.
       // Explicitly cleared (not left stale) for triggers with no
       // summaryLines, so a previous quote breakdown never lingers into an
-      // unrelated demo request opened afterward.
+      // unrelated booking opened afterward.
       setFormData((current) => ({
         ...current,
         notes: detail.summaryLines && detail.summaryLines.length > 0 ? detail.summaryLines.join('\n') : '',
@@ -179,7 +177,6 @@ export default function BookingDrawer() {
         message: formData.notes,
         source: payload.isQuoteBuilderRequest ? 'QUOTE_REQUEST' : 'BOOKING_DRAWER',
         context: contextParts.length > 0 ? contextParts.join('\n') : undefined,
-        isDemoRequest: payload.isDemoRequest ?? false,
       });
 
       setShowSuccess(true);
@@ -227,13 +224,13 @@ export default function BookingDrawer() {
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">
                     <CalendarCheck size={16} weight="bold" aria-hidden="true" />
-                    {payload.isDemoRequest ? 'Request a demo' : 'Book a call'}
+                    {payload.isAuditRequest ? 'Free audit and call' : 'Book a call'}
                   </p>
                   <h2
                     id="booking-drawer-heading"
                     className="mt-2 text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]"
                   >
-                    {showSuccess ? 'Request received!' : payload.isDemoRequest ? 'Request your demo' : 'Request your quote'}
+                    {showSuccess ? 'Request received!' : payload.isAuditRequest ? 'Book your free audit' : 'Request your quote'}
                   </h2>
                 </div>
                 <button
@@ -246,7 +243,8 @@ export default function BookingDrawer() {
                 </button>
               </div>
 
-              {!showSuccess && payload.context && !payload.isDemoRequest && (
+              {/* A plain audit booking has nothing to list here; the title already says it. */}
+              {!showSuccess && payload.context && (!payload.isAuditRequest || payload.summaryLines) && (
                 <div className="mt-5 rounded-2xl border border-black/10 bg-white/70 p-4 text-sm dark:border-white/10 dark:bg-white/5">
                   <p className="font-semibold text-[#121212] dark:text-[#F7F7F7]">{payload.context}</p>
                   {payload.summaryLines && payload.summaryLines.length > 0 && (
@@ -265,8 +263,8 @@ export default function BookingDrawer() {
                     <CalendarCheck size={32} weight="bold" className="text-[#448A40] dark:text-[#56AA51]" aria-hidden="true" />
                   </div>
                   <p className="text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
-                    {payload.isDemoRequest
-                      ? "Thanks for reaching out. We'll follow up shortly to schedule your demo."
+                    {payload.isAuditRequest
+                      ? "Thanks for reaching out. We'll follow up shortly to schedule your free audit."
                       : "Thanks for reaching out. We'll follow up shortly with next steps and a tailored quote."}
                   </p>
                   <button

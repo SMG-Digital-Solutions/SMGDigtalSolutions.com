@@ -28,7 +28,6 @@ export interface SubmitLeadInput {
   source: LeadSource;
   /** Free-form context, e.g. selected plan or a quote calculator summary. */
   context?: string;
-  isDemoRequest?: boolean;
   /**
    * Honeypot value from a hidden "company" input, if the form has one.
    * Real visitors leave it empty; the admin API silently drops any

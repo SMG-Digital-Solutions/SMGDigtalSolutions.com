@@ -100,6 +100,7 @@ function PlanCard({ plan, className = '' }: { plan: Plan; className?: string }) 
           openBookingDrawer({
             context: `${plan.tier} — free audit`,
             summaryLines: plan.features,
+            isAuditRequest: true,
           })
         }
         className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#0C7684] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
