@@ -140,7 +140,7 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               <div className="grid gap-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <ProjectShot project={project} />
 
-                <div className="flex flex-col justify-center gap-5 p-6 lg:py-8 lg:pr-10">
+                <div className="flex flex-col justify-center gap-5 p-6 lg:gap-4 lg:pr-9">
                   <div className="space-y-2">
                     <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0C7684] dark:text-[#56AA51]">
                       <Wrench size={14} weight="bold" aria-hidden="true" />
@@ -149,14 +149,14 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
                     <h3 className="text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">
                       {project.title}
                     </h3>
-                    <p className="text-sm leading-7 text-[#4b5563] dark:text-[#d5dde4]">{project.summary}</p>
+                    <p className="text-sm leading-7 text-[#4b5563] dark:text-[#d5dde4] lg:leading-6">{project.summary}</p>
                   </div>
 
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0f3347]/70 dark:text-white/60">
                       Highlights
                     </p>
-                    <ul className="mt-3 grid gap-2 text-sm text-[#334155] dark:text-[#d5dde4]">
+                    <ul className="mt-3 grid gap-2 text-sm lg:mt-2 lg:gap-1.5 text-[#334155] dark:text-[#d5dde4]">
                       {project.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-start gap-2">
                           <span
