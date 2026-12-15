@@ -1,0 +1,43 @@
+---
+/**
+ * A whole Gallery screenshot from the admin, never cropped. Cloudinary
+ * uploads go through Astro's image pipeline at build time (resized,
+ * AVIF/WebP, real width/height). Older items whose image lives in this
+ * site's public/ folder are shown as-is, with their real size passed in.
+ */
+import { Picture } from 'astro:assets';
+import type { GalleryProjectContent } from '../../lib/content';
+import type { ImageSize } from '../../lib/galleryImage';
+
+interface Props {
+  project: GalleryProjectContent;
+  /** Real pixel size (from galleryImageSize), used for public/ images. */
+  size: ImageSize | null;
+  widths: number[];
+  sizes: string;
+}
+const { project, size, widths, sizes } = Astro.props;
+const remote = /^https?:\/\//.test(project.imageUrl);
+---
+
+{remote ? (
+  <Picture
+    src={project.imageUrl}
+    inferSize
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes={sizes}
+    alt={project.imageAlt}
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <img
+    src={project.imageUrl}
+    alt={project.imageAlt}
+    width={size?.width ?? 1600}
+    height={size?.height ?? 1000}
+    loading="lazy"
+    decoding="async"
+  />
+)}

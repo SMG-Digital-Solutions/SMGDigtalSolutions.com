@@ -1,37 +1,118 @@
 ---
-import { Image } from 'astro:assets';
-import { ArrowLeft, CheckCircle } from '@phosphor-icons/react';
+import { Image, Picture } from 'astro:assets';
+import { ArrowUpRight, ChartLineUp, MagnifyingGlass } from '@phosphor-icons/react';
 import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation';
+import BookingDrawer from '../../components/BookingDrawer';
 import Footer from '../../components/Footer.astro';
+import LaptopFrame from '../../components/websites/LaptopFrame.astro';
+import PhoneFrame from '../../components/websites/PhoneFrame.astro';
+import GalleryShot from '../../components/websites/GalleryShot.astro';
+import FaqAccordion from '../../components/websites/FaqAccordion.astro';
 import logo from '../../assets/Logo-Removed-Background.svg';
-import FaqSection from '../../components/FaqSection.astro';
-import { getSiteContent, websitesFaqs } from '../../lib/content';
+import sculptivatedDesktop from '../../assets/websites/sculptivated-desktop.png';
+import sculptivatedPhone from '../../assets/websites/sculptivated-phone.png';
+import vjdizzPhone from '../../assets/websites/vjdizz-phone.png';
+import { galleryImageSize, type ImageSize } from '../../lib/galleryImage';
+import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
+import {
+  galleryLinkText,
+  getSiteContent,
+  websitesFaqs,
+  type GalleryProjectContent,
+  type TestimonialContent,
+} from '../../lib/content';
 
-const WHATS_INCLUDED = [
-  { title: 'Custom responsive design', description: "Built for your business, not a reused template — mobile-first from the start." },
-  { title: 'Search Foundations', description: 'SEO, AEO, and GEO basics on every page, so search engines and AI tools can both find and read your site.' },
-  { title: 'Speed optimization & analytics', description: 'Fast load times plus Google Analytics and Search Console set up and connected.' },
-  { title: 'Domain, hosting & SSL setup', description: 'Registered and secured in your name — you keep it even if you ever leave.' },
-  { title: 'A revision round + post-launch fix window', description: "You review before launch, and we're still fixing things for a window after." },
-  { title: 'Built to load fast on connections across Florida and the Caribbean', description: 'Tested for real-world speed, not just a lab score.' },
+const content = await getSiteContent();
+
+// FAQs ticked "Websites page" in the admin, in that page's own order.
+const faqs = websitesFaqs(content);
+
+// Recent work comes from Admin → Gallery: Client Project items first (in
+// admin order), then Demos. Demos and concepts are never shown as client work.
+const clientProjects = content.galleryProjects.filter((p) => p.label === 'CLIENT_PROJECT');
+const demos = content.galleryProjects.filter((p) => p.label === 'DEMO');
+const featured: GalleryProjectContent | undefined = clientProjects[0];
+const moreClient: GalleryProjectContent | undefined = clientProjects[1];
+const moreDemo: GalleryProjectContent | undefined = demos[0];
+
+const isProBono = (p: GalleryProjectContent) => /pro bono/i.test(p.summary);
+
+// Each screenshot's real size decides its frame (wide: laptop, tall: phone)
+// and keeps the whole image visible with no layout shift.
+const [featuredSize, moreClientSize, moreDemoSize] = await Promise.all(
+  [featured, moreClient, moreDemo].map((p) => (p ? galleryImageSize(p.imageUrl) : Promise.resolve(null))),
+);
+const isTall = (size: ImageSize | null) => size !== null && size.height > size.width;
+
+// Only show a testimonial on the featured project when it's clearly about
+// that project (its title/company names it), so a quote is never attached
+// to the wrong client.
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '');
+const featuredTestimonial: TestimonialContent | undefined = featured
+  ? content.testimonials.find((t) => {
+      const a = squash(t.authorTitle ?? '');
+      const b = squash(featured.title);
+      return a.length > 0 && (a.includes(b) || b.includes(a));
+    })
+  : undefined;
+const firstName = featuredTestimonial?.authorName.split(' ')[0] ?? '';
+
+const BENTO_SMALL = [
+  {
+    title: 'Search foundations',
+    body: 'SEO, AEO and GEO basics on every page, so Google and AI tools can find and read your site.',
+    Icon: MagnifyingGlass,
+  },
+  {
+    title: 'Speed and analytics',
+    body: 'Google Analytics and Search Console set up and connected, so you can see who visits.',
+    Icon: ChartLineUp,
+  },
 ];
 
-const HOW_IT_RUNS = [
-  { step: '1', title: 'Kickoff & deposit', description: '50% deposit to start, and a quick call to lock in pages, content, and timeline.' },
-  { step: '2', title: 'We build', description: "You get a live staging link to watch it come together — usually by day 2–3." },
-  { step: '3', title: 'Review & revise', description: 'You review the staging site and request changes within your plan’s revision round.' },
-  { step: '4', title: 'Launch', description: 'Balance due at launch. Your site goes live, and the post-launch fix window starts.' },
+const STEPS = [
+  {
+    title: 'Free audit and call',
+    body: 'We look at your current site, your goals and what you need.',
+    you: 'Book a time that suits you.',
+    we: 'Audit your site and listen.',
+  },
+  {
+    title: 'Kickoff',
+    body: 'Onboarding forms about your business, brand and goals. Deposit for one-time builds, or first month for plans.',
+    you: 'Fill in the forms and send your logo and photos.',
+    we: 'Plan your pages and timeline.',
+  },
+  {
+    title: 'Copy and design',
+    body: 'We write your copy together, then design your site.',
+    you: 'Review the copy and approve the design.',
+    we: 'Write, design and refine.',
+  },
+  {
+    title: 'Build',
+    body: 'Your site comes to life on a live preview link.',
+    you: 'Follow progress any time.',
+    we: 'Build, test and speed it up.',
+  },
+  {
+    title: 'Review and revise',
+    body: 'You try everything before launch.',
+    you: 'Send your change list.',
+    we: 'Make your revision round.',
+  },
+  {
+    title: 'Launch and handover',
+    body: 'Your site goes live with a 30-day fix window. Add a Care Plan for ongoing help.',
+    you: 'Join the walkthrough call.',
+    we: 'Launch, connect analytics, hand over.',
+  },
 ];
 
-// FAQs come from the admin's FAQ manager ("Show on: Websites page"),
-// in the Websites page's own order.
-const faqs = websitesFaqs(await getSiteContent());
-
-const PAIRS_WELL_WITH = [
-  { title: 'Brand Kit', description: 'Logo, colors, fonts, and a one-page brand guide.' },
-  { title: 'Local SEO & Google Business Profile', description: 'Get found on Google Maps and AI search tools.' },
-  { title: 'Website Copywriting', description: "AI-drafted copy for every page — you approve every word." },
-];
+const h2 = 'text-[32px] font-black leading-[1.15] tracking-tight min-[860px]:text-[44px]';
+const greenButton =
+  'inline-flex min-h-12 items-center justify-center rounded-full bg-[#56AA51] px-7 text-base font-semibold text-[#03253B] transition hover:bg-[#4E9C49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
 ---
 
 <Layout
@@ -39,144 +120,314 @@ const PAIRS_WELL_WITH = [
   description="Custom, speed-first websites live in 7 days or less: one-time builds or a managed monthly plan, with your domain and accounts always in your name."
 >
   <div id="top" class="min-h-screen bg-[#F7F7F7] text-[#121212] transition-colors duration-200 dark:bg-[#121212] dark:text-[#F7F7F7]">
+    <BookingDrawer client:idle />
     <header class="w-full">
-      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary">
+      <nav class="w-full bg-[#00416A] text-white shadow-sm dark:bg-[#072938]" aria-label="Primary navigation">
         <div class="shell mx-auto flex items-center justify-between gap-4 px-4 py-3">
           <a href="/" class="flex items-center gap-4">
             <div class="flex h-12 max-w-[190px] items-center">
               <Image src={logo} alt="SMG Digital Solutions" width={180} height={48} class="h-full w-auto object-contain" />
             </div>
           </a>
-          <a
-            href="/"
-            class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
-          >
-            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
-            Back to home
-          </a>
+          <Navigation client:idle collapseBelow860 />
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      {/* 1. Label + outcome headline, 2. intro + two buttons */}
-      <section class="shell py-12 sm:py-16" aria-labelledby="websites-heading">
-        <div class="mx-auto max-w-3xl text-center">
-          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Websites</p>
-          <h1 id="websites-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7] sm:text-5xl">
-            Websites that turn visitors into calls.
-          </h1>
-          <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-[#4b5563] dark:text-[#d5dde4]">
-            A custom, speed-first website built around what your customers actually need to do — call, book, or
-            buy. Live in 7 days or less, no setup fee on a monthly plan.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="/#contact"
-              class="inline-flex items-center justify-center rounded-full bg-[#0C7684] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
-            >
-              Start a project
-            </a>
-            <a
-              href="/#projects"
-              class="inline-flex items-center justify-center rounded-full border border-[#121212]/20 px-6 py-3 text-sm font-semibold text-[#121212] transition hover:bg-[#121212]/5 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
-            >
-              See the work
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. What's included */}
-      <section class="shell pb-12 sm:pb-16">
-        <div class="rounded-[2rem] border border-black/10 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70 sm:p-10">
-          <h2 class="text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">What's included</h2>
-          <div class="mt-6 divide-y divide-black/10 dark:divide-white/10">
-            {WHATS_INCLUDED.map((item) => (
-              <div class="flex gap-3 py-4 first:pt-0 last:pb-0">
-                <CheckCircle size={22} weight="fill" className="mt-0.5 shrink-0 text-[#0C7684] dark:text-[#56AA51]" aria-hidden="true" />
-                <div>
-                  <p class="font-bold text-[#121212] dark:text-[#F7F7F7]">{item.title}</p>
-                  <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p class="mt-6 text-sm text-[#4b5563] dark:text-[#d5dde4]">
-            Compare one-time builds and monthly plans in
-            <a href="/#packages" class="font-semibold text-[#0C7684] underline-offset-4 hover:underline dark:text-[#56AA51]">Plans and Packages</a>.
-          </p>
-        </div>
-      </section>
-
-      {/* 5. Recent work — links to the real project gallery rather than fabricating case studies here */}
-      <section class="shell pb-12 sm:pb-16">
-        <div class="rounded-[2rem] bg-[#00416A] p-8 text-center text-white shadow-sm dark:bg-[#072938] sm:p-10">
-          <h2 class="text-2xl font-black tracking-tight">Recent work</h2>
-          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/80">
-            See real builds in the project gallery on the homepage — each one with what we built and why.
-          </p>
-          <a
-            href="/#projects"
-            class="mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#00416A] transition hover:bg-white/90"
-          >
-            View the project gallery
-          </a>
-        </div>
-      </section>
-
-      {/* 6. How it runs — navy band, 4 steps */}
-      <section class="shell pb-12 sm:pb-16">
-        <div class="rounded-[2rem] bg-[#00416A] p-6 text-white shadow-sm dark:bg-[#072938] sm:p-10">
-          <h2 class="text-center text-2xl font-black tracking-tight">How it runs</h2>
-          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_RUNS.map((item) => (
-              <div>
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-sm font-black">
-                  {item.step}
-                </span>
-                <p class="mt-3 font-bold">{item.title}</p>
-                <p class="mt-1 text-sm leading-6 text-white/80">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Short FAQ (from the admin) */}
-      {faqs.length > 0 && (
-        <FaqSection faqs={faqs} id="websites-faq" heading="Questions about building with us" showAllLink />
-      )}
-
-      {/* 8. Pairs well with */}
-      <section class="shell pb-12 sm:pb-16">
-        <h2 class="text-center text-2xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Pairs well with</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-3">
-          {PAIRS_WELL_WITH.map((item) => (
-            <div class="rounded-2xl border border-black/10 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5">
-              <p class="font-black text-[#121212] dark:text-[#F7F7F7]">{item.title}</p>
-              <p class="mt-1 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">{item.description}</p>
-              <a href="/#contact" class="mt-3 inline-block text-sm font-semibold text-[#0C7684] underline-offset-4 hover:underline dark:text-[#56AA51]">
-                Ask about this
+      {/* 1. Hero */}
+      <section class="overflow-hidden bg-[#03253B] text-white" aria-labelledby="websites-heading">
+        <div class="shell grid gap-10 pt-12 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] min-[860px]:gap-8 min-[860px]:pt-20">
+          <div class="min-[860px]:self-center min-[860px]:pb-20">
+            <h1 id="websites-heading" class="text-[40px] font-black leading-[1.08] tracking-tight min-[860px]:text-[56px] lg:text-[64px]">
+              Custom websites, live in <span class="text-[#56AA51]">7 days.</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-white/85">
+              Built fast with AI, finished by hand and written with you. Designed for the phone your customers are holding.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button type="button" class={greenButton} data-open-booking data-cta="websites-hero-audit">
+                Book a free audit
+              </button>
+              <a
+                href="/health-check"
+                class="inline-flex min-h-11 items-center text-base font-semibold text-white underline decoration-white/60 underline-offset-4 transition hover:decoration-white"
+              >
+                Run the free site check
               </a>
             </div>
-          ))}
+          </div>
+
+          <div class="hero-devices relative pl-[6%] min-[860px]:self-end min-[860px]:pl-[10%]">
+            <LaptopFrame variant="open" class="hero-laptop">
+              <Picture
+                src={sculptivatedDesktop}
+                formats={['avif', 'webp']}
+                widths={[480, 768, 1100, 1400]}
+                sizes="(min-width: 860px) 50vw, 88vw"
+                alt="The Sculptivated Carnivores website on a laptop"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </LaptopFrame>
+            <PhoneFrame class="hero-phone">
+              <Picture
+                src={sculptivatedPhone}
+                formats={['avif', 'webp']}
+                widths={[160, 240, 320]}
+                sizes="(min-width: 860px) 11vw, 24vw"
+                alt="The Sculptivated Carnivores website on a phone"
+                loading="eager"
+              />
+            </PhoneFrame>
+          </div>
         </div>
       </section>
 
-      {/* 9. Audit CTA */}
-      <section class="shell pb-16">
-        <div class="mx-auto max-w-2xl rounded-[2rem] border border-dashed border-[#0C7684]/40 bg-[#0C7684]/5 p-8 text-center dark:border-[#56AA51]/40 dark:bg-[#56AA51]/5">
-          <h2 class="text-xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Site not pulling its weight?</h2>
-          <p class="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
-            Run our free instant audit and see what's holding your site back, in under 60 seconds, before you spend anything.
-          </p>
-          <a
-            href="/#health-check"
-            class="mt-5 inline-flex items-center justify-center rounded-full bg-[#0C7684] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0A6470] dark:bg-[#56AA51] dark:text-[#03253B] dark:hover:bg-[#4E9C49]"
-          >
-            Run the free audit
-          </a>
+      {/* 2. What's included (bento) */}
+      <section class="shell py-16 min-[860px]:py-24" aria-labelledby="included-heading">
+        <h2 id="included-heading" class={`${h2} max-w-3xl text-[#03253B] dark:text-[#F7F7F7]`}>
+          Everything your site needs to bring in customers.
+        </h2>
+        <p class="mt-3 text-lg text-[#334155] dark:text-[#d5dde4]">Included in every website build.</p>
+
+        <div class="mt-10 grid gap-4 min-[860px]:grid-cols-6">
+          {/* Large: custom design */}
+          <article class="tile-design flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10 min-[860px]:col-span-4 min-[860px]:row-span-2 min-[860px]:flex-row">
+            <div class="p-7 min-[860px]:flex-1 min-[860px]:self-center min-[860px]:p-10">
+              <h3 class="text-2xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7] min-[860px]:text-[28px]">Custom design, built mobile-first</h3>
+              <p class="mt-3 max-w-sm text-base leading-7 text-[#334155] dark:text-[#d5dde4]">
+                Made for your business, not a reused template. We design for the phone first, then scale up to desktop.
+              </p>
+            </div>
+            <div class="mx-auto -mb-24 w-[62%] max-w-[240px] min-[860px]:mx-0 min-[860px]:-mb-28 min-[860px]:mr-10 min-[860px]:mt-10 min-[860px]:w-[38%] min-[860px]:self-end">
+              <PhoneFrame>
+                <Picture
+                  src={vjdizzPhone}
+                  formats={['avif', 'webp']}
+                  widths={[180, 260, 360]}
+                  sizes="(min-width: 860px) 240px, 62vw"
+                  alt="A custom-designed website on a phone screen"
+                  loading="lazy"
+                />
+              </PhoneFrame>
+            </div>
+          </article>
+
+          <article class="rounded-3xl bg-[#044160] p-7 text-white min-[860px]:col-span-2">
+            <h3 class="text-xl font-black tracking-tight">Your domain, your accounts</h3>
+            <p class="mt-3 text-base leading-7 text-white/85">
+              Domain, hosting and SSL registered in your name. You keep everything, even if you ever leave.
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-[#EFE6D3] p-7 text-[#03253B] dark:bg-[#3A3326] dark:text-[#F7F7F7] min-[860px]:col-span-2">
+            <h3 class="text-xl font-black tracking-tight">Copy written with you</h3>
+            <p class="mt-3 text-base leading-7 text-[#3d3a33] dark:text-[#e8e0cf]">
+              Questionnaires, a call, then drafts we shape together until it sounds like you.
+            </p>
+          </article>
+
+          {BENTO_SMALL.map(({ title, body, Icon }) => (
+            <article class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10 min-[860px]:col-span-3">
+              <Icon size={30} weight="regular" className="text-[#0C7684] dark:text-[#56AA51]" aria-hidden="true" />
+              <h3 class="mt-4 text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{title}</h3>
+              <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{body}</p>
+            </article>
+          ))}
+
+          <article class="flex flex-col gap-4 rounded-3xl bg-[#E4F1E3] p-7 text-[#03253B] dark:bg-[#1E3320] dark:text-[#F7F7F7] sm:flex-row sm:items-center sm:gap-7 min-[860px]:col-span-4">
+            <p class="text-[72px] font-black leading-none tracking-tight text-[#367033] dark:text-[#56AA51]" aria-hidden="true">30</p>
+            <div>
+              <h3 class="text-xl font-black tracking-tight"><span class="sr-only">30 </span>Days of fixes after launch</h3>
+              <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">
+                Plus a revision round before launch. If something breaks in the first 30 days, we fix it.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10 min-[860px]:col-span-2">
+            <h3 class="text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">Built light</h3>
+            <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">
+              Lean code that loads fast, even on slower mobile connections.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* 3. How a build runs */}
+      <section class="bg-white dark:bg-[#0E1A24]" aria-labelledby="process-heading">
+        <div class="shell grid gap-12 py-16 min-[860px]:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div class="lg:sticky lg:top-10 lg:self-start">
+            <h2 id="process-heading" class={`${h2} text-[#03253B] dark:text-[#F7F7F7]`}>How a build runs</h2>
+            <p class="mt-4 max-w-md text-lg leading-8 text-[#334155] dark:text-[#d5dde4]">
+              Most sites go live within 7 days once we have your content. At every step you know what we're doing and what we need from you.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[#03253B] dark:text-[#F7F7F7]" aria-label="Key">
+              <li class="flex items-center gap-2"><span class="h-4 w-4 rounded border-2 border-[#0C7684] bg-[#E0EEF0]" aria-hidden="true"></span>Your part</li>
+              <li class="flex items-center gap-2"><span class="h-4 w-4 rounded border-2 border-[#56AA51] bg-[#E4F1E3]" aria-hidden="true"></span>Our part</li>
+            </ul>
+          </div>
+
+          <ol class="timeline relative space-y-12">
+            {STEPS.map((step, index) => (
+              <li class="step relative grid grid-cols-[44px_minmax(0,1fr)] gap-5">
+                <span class="marker relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#56AA51] bg-white text-lg font-black text-[#03253B]" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <div class="pt-1.5">
+                  <h3 class="text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">
+                    <span class="sr-only">Step {index + 1}: </span>{step.title}
+                  </h3>
+                  <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{step.body}</p>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <p class="rounded-xl bg-[#E0EEF0] px-4 py-3 text-sm leading-6 text-[#03253B]"><span class="font-bold">You:</span> {step.you}</p>
+                    <p class="rounded-xl bg-[#E4F1E3] px-4 py-3 text-sm leading-6 text-[#03253B]"><span class="font-bold">We:</span> {step.we}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Recent work (from Admin → Gallery) */}
+      {featured && (
+        <section class="shell py-16 min-[860px]:py-24" aria-labelledby="work-heading">
+          <h2 id="work-heading" class={`${h2} text-[#03253B] dark:text-[#F7F7F7]`}>Recent work</h2>
+
+          <div class="mt-10 grid gap-6 min-[860px]:grid-cols-2">
+            <div class="flex items-center justify-center rounded-3xl bg-[#CDB68C] px-[8%] py-12">
+              {isTall(featuredSize) ? (
+                <PhoneFrame class="w-full max-w-[300px]">
+                  <GalleryShot project={featured} size={featuredSize} widths={[300, 450, 600]} sizes="300px" />
+                </PhoneFrame>
+              ) : (
+                <LaptopFrame variant="full" class="w-full">
+                  <GalleryShot project={featured} size={featuredSize} widths={[480, 768, 1100]} sizes="(min-width: 860px) 42vw, 80vw" />
+                </LaptopFrame>
+              )}
+            </div>
+
+            <article class="flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10 min-[860px]:p-10">
+              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#0C7684] dark:text-[#56AA51]">
+                {isProBono(featured) ? 'Client build, pro bono' : 'Client build'}
+              </p>
+              <h3 class="mt-3 text-[28px] font-black leading-tight tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{featured.title}</h3>
+              <p class="mt-3 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{featured.summary}</p>
+
+              {featuredTestimonial && (
+                <figure class="mt-7 border-l-4 border-[#56AA51] pl-5">
+                  <blockquote>
+                    <p class="text-xl font-semibold italic leading-8 text-[#03253B] dark:text-[#F7F7F7]">
+                      “{featuredTestimonial.highlight || featuredTestimonial.quoteText}”
+                    </p>
+                  </blockquote>
+                  <figcaption class="mt-3 text-sm font-semibold text-[#334155] dark:text-[#d5dde4]">
+                    {featuredTestimonial.authorName}{featuredTestimonial.authorTitle ? `, ${featuredTestimonial.authorTitle}` : ''}
+                  </figcaption>
+                  {featuredTestimonial.highlight && (
+                    <details class="review mt-2">
+                      <summary class="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">
+                        Read {firstName}'s full review
+                      </summary>
+                      <blockquote class="mt-2 whitespace-pre-line text-base leading-7 text-[#334155] dark:text-[#d5dde4]">
+                        {featuredTestimonial.quoteText}
+                      </blockquote>
+                    </details>
+                  )}
+                </figure>
+              )}
+
+              <a
+                href={featured.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-8 inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-[#0C7684] underline underline-offset-4 hover:text-[#0A6470] dark:text-[#56AA51] dark:hover:text-[#56AA51]"
+              >
+                Visit live site <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </article>
+          </div>
+
+          {(moreClient || moreDemo) && (
+            <div class="mt-16">
+              <h3 class="text-2xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">More work</h3>
+              <p class="mt-2 max-w-2xl text-base leading-7 text-[#334155] dark:text-[#d5dde4]">
+                Demos are sample sites built to show what we can do for a business type. They are not client projects.
+              </p>
+              <div class="mt-8 grid gap-6 min-[860px]:grid-cols-[2fr_1fr]">
+                {[
+                  { project: moreClient, size: moreClientSize, wide: true },
+                  { project: moreDemo, size: moreDemoSize, wide: false },
+                ].map(({ project, size, wide }) =>
+                  project && (
+                    <article class:list={['flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 dark:bg-[#1A2B3C] dark:ring-white/10', !moreClient || !moreDemo ? 'min-[860px]:col-span-2' : '']}>
+                      <div class="flex flex-1 items-center justify-center">
+                        {isTall(size) ? (
+                          <PhoneFrame class="w-full max-w-[300px]">
+                            <GalleryShot project={project} size={size} widths={[300, 450, 600]} sizes="300px" />
+                          </PhoneFrame>
+                        ) : (
+                          <LaptopFrame variant="full" class="mx-[5%] w-full">
+                            <GalleryShot project={project} size={size} widths={[480, 768, 1000]} sizes={wide ? '(min-width: 860px) 54vw, 85vw' : '(min-width: 860px) 27vw, 85vw'} />
+                          </LaptopFrame>
+                        )}
+                      </div>
+                      {project.label === 'CLIENT_PROJECT' ? (
+                        <span class="mt-8 self-start rounded-full border-2 border-[#367033] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#367033] dark:border-[#56AA51] dark:text-[#56AA51]">Client build</span>
+                      ) : (
+                        <span class="mt-8 self-start rounded-full border-2 border-[#8A5D0B] px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-[#8A5D0B] dark:border-[#CDB68C] dark:text-[#CDB68C]">Demo</span>
+                      )}
+                      <h4 class="mt-3 text-xl font-black tracking-tight text-[#03253B] dark:text-[#F7F7F7]">{project.title}</h4>
+                      <p class="mt-2 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{project.summary}</p>
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">
+                        {galleryLinkText(project)} <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
+                        <span class="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </article>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 5. FAQ (from the admin, "Websites page") */}
+      {faqs.length > 0 && (
+        <section class="bg-white dark:bg-[#0E1A24]" aria-labelledby="websites-faq-heading">
+          <div class="shell grid gap-10 py-16 min-[860px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] min-[860px]:gap-16 min-[860px]:py-24">
+            <div>
+              <h2 id="websites-faq-heading" class={`${h2} text-[#03253B] dark:text-[#F7F7F7]`}>Questions, answered</h2>
+              <p class="mt-4 text-lg leading-8 text-[#334155] dark:text-[#d5dde4]">The ones we hear most about website builds.</p>
+              <a href="/faq" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#0C7684] underline underline-offset-4 hover:text-[#0A6470] dark:text-[#56AA51] dark:hover:text-[#56AA51]">
+                See all FAQs
+              </a>
+            </div>
+            <FaqAccordion faqs={faqs} idPrefix="websites-faq" />
+          </div>
+        </section>
+      )}
+
+      {/* 6. Final CTA */}
+      <section class="border-t-[6px] border-[#CDB68C] bg-[#03253B] text-white" aria-labelledby="cta-heading">
+        <div class="shell flex flex-col gap-8 py-16 min-[860px]:flex-row min-[860px]:items-center min-[860px]:justify-between min-[860px]:py-20">
+          <div class="max-w-2xl">
+            <h2 id="cta-heading" class={h2}>Ready to see what your site could be?</h2>
+            <p class="mt-4 text-lg leading-8 text-white/85">
+              Book a free audit. We'll look at your current site and goals, then give you a clear, fixed quote.
+            </p>
+          </div>
+          <div class="flex flex-col items-start gap-2 min-[860px]:items-center">
+            <button type="button" class={greenButton} data-open-booking data-cta="websites-footer-audit">
+              Book a free audit
+            </button>
+            <a href={PHONE_HREF} class="inline-flex min-h-11 items-center text-sm text-white/85 underline underline-offset-4 hover:text-white">
+              Or call {PHONE_DISPLAY}
+            </a>
+          </div>
         </div>
       </section>
     </main>
@@ -184,3 +435,107 @@ const PAIRS_WELL_WITH = [
     <Footer />
   </div>
 </Layout>
+
+<style>
+  /* Hero devices: the laptop runs off the bottom of the hero; the phone
+     overlaps the laptop's lower-left corner. */
+  /* Phones and tablets: the phone stays within the laptop's visible
+     height so it never covers the buttons above. */
+  .hero-devices :global(.hero-laptop) {
+    margin-bottom: -6%;
+  }
+  .hero-devices :global(.hero-phone) {
+    position: absolute;
+    left: 0;
+    bottom: 6%;
+    width: 21%;
+    border-radius: 20px;
+    padding: 6px;
+  }
+  .hero-devices :global(.hero-phone img) {
+    border-radius: 15px;
+  }
+  @media (min-width: 860px) {
+    .hero-devices :global(.hero-laptop) {
+      margin-bottom: -10%;
+    }
+    .hero-devices :global(.hero-phone) {
+      width: 19%;
+      bottom: 8%;
+    }
+  }
+
+  /* Timeline line through the numbered nodes. */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: #d7e6d5;
+  }
+
+  .review summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<style is:global>
+  /* One node green at a time: the node whose step crosses the middle of
+     the viewport turns Palm Green; node 1 is green before the timeline is
+     reached. Pure CSS scroll-driven animation; a still timeline where it
+     isn't supported or the visitor prefers reduced motion. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline .step {
+        view-timeline: --step block;
+        view-timeline-inset: 50% 50%;
+      }
+      /* Longhands, and the timeline under its own selector: the build's CSS
+         minifier otherwise folds them into an "animation" shorthand that
+         carries the timeline, which browsers reject. */
+      .timeline .marker {
+        animation-name: smgMarkOn;
+        animation-timing-function: linear;
+        animation-fill-mode: none;
+      }
+      .timeline .step > .marker {
+        animation-timeline: --step;
+        animation-range: cover -40px cover calc(100% + 40px);
+      }
+      .timeline .step:first-of-type .marker {
+        animation-name: smgMarkFirst;
+        animation-fill-mode: backwards;
+      }
+    }
+  }
+  @keyframes smgMarkOn {
+    0% { background: #fff; }
+    30%, 70% { background: #56aa51; }
+    100% { background: #fff; }
+  }
+  @keyframes smgMarkFirst {
+    0%, 70% { background: #56aa51; }
+    100% { background: #fff; }
+  }
+</style>
+
+<script>
+  // "Book a free audit" opens the site's booking drawer (BookingDrawer.tsx,
+  // mounted above). Same event name as openBookingDrawer() in that file.
+  // The drawer loads when the page is idle; a click before then waits for it
+  // (up to 5 seconds) instead of doing nothing.
+  const openDrawer = (waitedMs = 0) => {
+    if (document.documentElement.dataset.bookingDrawerReady === 'true') {
+      window.dispatchEvent(
+        new CustomEvent('smg:open-booking-drawer', { detail: { context: 'Free website audit' } }),
+      );
+    } else if (waitedMs < 5000) {
+      setTimeout(() => openDrawer(waitedMs + 100), 100);
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-open-booking]').forEach((button) => {
+    button.addEventListener('click', () => openDrawer());
+  });
+</script>

@@ -1,0 +1,52 @@
+---
+/**
+ * Simple dark laptop frame. Put the screenshot in the default slot.
+ * - full: bezel on all sides plus a light-gray base bar; the whole
+ *   screenshot shows, nothing cropped (Recent work).
+ * - open: no bottom bezel or base, so the laptop can run off the bottom of
+ *   its container (hero).
+ */
+interface Props {
+  variant?: 'full' | 'open';
+  class?: string;
+}
+const { variant = 'full', class: className = '' } = Astro.props;
+---
+
+<div class:list={['laptop', `laptop--${variant}`, className]}>
+  <div class="laptop__screen">
+    <slot />
+  </div>
+  {variant === 'full' && <div class="laptop__base" aria-hidden="true"></div>}
+</div>
+
+<style>
+  .laptop__screen {
+    background: #1c1f24;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(3, 37, 59, 0.28);
+  }
+  .laptop--open .laptop__screen {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 0;
+  }
+  .laptop__screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .laptop--open .laptop__screen :global(img) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .laptop__base {
+    height: 14px;
+    margin-inline: -6%;
+    border-radius: 2px 2px 12px 12px;
+    background: linear-gradient(#e5e7eb, #c9cdd3);
+    box-shadow: 0 10px 24px rgba(3, 37, 59, 0.2);
+  }
+</style>

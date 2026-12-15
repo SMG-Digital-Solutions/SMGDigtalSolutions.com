@@ -97,6 +97,10 @@ export default function BookingDrawer() {
       }));
     };
     window.addEventListener(OPEN_EVENT, handleOpenRequest);
+    // Lets plain (non-React) buttons know the drawer is listening, so a
+    // click that lands before it has loaded can wait instead of being lost
+    // (see the Websites page, which loads the drawer when the page is idle).
+    document.documentElement.dataset.bookingDrawerReady = 'true';
     return () => window.removeEventListener(OPEN_EVENT, handleOpenRequest);
   }, []);
 

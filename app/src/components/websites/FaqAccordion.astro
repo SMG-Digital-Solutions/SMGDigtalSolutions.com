@@ -1,0 +1,83 @@
+---
+/**
+ * Websites page FAQ accordion: divider lines, teal plus/minus, first item
+ * open. Each question is a real <button> with aria-expanded/aria-controls,
+ * so it works with a keyboard (Tab, Enter, Space) and screen readers.
+ */
+import type { FaqContent } from '../../lib/content';
+
+interface Props {
+  faqs: FaqContent[];
+  idPrefix?: string;
+}
+const { faqs, idPrefix = 'faq' } = Astro.props;
+---
+
+<div class="faq-accordion divide-y divide-[#03253B]/15 border-y border-[#03253B]/15 dark:divide-white/15 dark:border-white/15" data-faq-accordion>
+  {faqs.map((faq, index) => {
+    const open = index === 0;
+    const buttonId = `${idPrefix}-q-${index}`;
+    const panelId = `${idPrefix}-a-${index}`;
+    return (
+      <div>
+        <h3>
+          <button
+            type="button"
+            id={buttonId}
+            aria-expanded={open ? 'true' : 'false'}
+            aria-controls={panelId}
+            class="faq-accordion__q flex min-h-11 w-full items-center justify-between gap-4 py-5 text-left text-[19px] font-semibold leading-snug text-[#03253B] dark:text-[#F7F7F7]"
+          >
+            <span>{faq.question}</span>
+            <span aria-hidden="true" class="faq-accordion__icon relative h-5 w-5 shrink-0 text-[#0C7684] dark:text-[#56AA51]"></span>
+          </button>
+        </h3>
+        <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
+          <p class="whitespace-pre-line pb-6 pr-9 text-base leading-7 text-[#334155] dark:text-[#d5dde4]">{faq.answer}</p>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  /* Plus/minus drawn with two bars so it inherits the teal (or dark-mode green) color. */
+  .faq-accordion__icon::before,
+  .faq-accordion__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 200ms ease;
+  }
+  .faq-accordion__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .faq-accordion__q[aria-expanded='true'] .faq-accordion__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  .faq-accordion__q:focus-visible {
+    outline: 2px solid #0c7684;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-accordion]').forEach((accordion) => {
+    accordion.querySelectorAll<HTMLButtonElement>('button[aria-controls]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
+        if (!panel) return;
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    });
+  });
+</script>
