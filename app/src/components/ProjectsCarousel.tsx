@@ -212,20 +212,31 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               >
                 <CaretLeft size={18} weight="bold" aria-hidden="true" />
               </button>
-              {projects.map((p, i) => (
-                <button
-                  key={p.liveUrl}
-                  type="button"
-                  aria-label={`Go to project ${i + 1}: ${p.title}`}
-                  aria-current={i === index}
-                  onClick={() => goTo(i, i > index ? 1 : -1)}
-                  className={`h-2 rounded-full transition-all ${
-                    i === index
-                      ? 'w-6 bg-[#0C7684] dark:bg-[#56AA51]'
-                      : 'w-2 bg-[#0C7684]/25 hover:bg-[#0C7684]/40 dark:bg-[#56AA51]/25 dark:hover:bg-[#56AA51]/40'
-                  }`}
-                />
-              ))}
+              {/* Phones: a counter, since a row of dots big enough to tap doesn't fit. */}
+              <p className="min-w-[4.5rem] text-center text-sm font-semibold text-[#334155] dark:text-[#d5dde4] sm:hidden">
+                {index + 1} of {projects.length}
+              </p>
+              <div className="hidden items-center sm:flex">
+                {projects.map((p, i) => (
+                  <button
+                    key={p.liveUrl}
+                    type="button"
+                    aria-label={`Go to project ${i + 1}: ${p.title}`}
+                    aria-current={i === index}
+                    onClick={() => goTo(i, i > index ? 1 : -1)}
+                    className="group flex h-11 min-w-6 items-center justify-center px-1"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 rounded-full transition-all ${
+                        i === index
+                          ? 'w-6 bg-[#0C7684] dark:bg-[#56AA51]'
+                          : 'w-2 bg-[#0C7684]/25 group-hover:bg-[#0C7684]/40 dark:bg-[#56AA51]/25 dark:group-hover:bg-[#56AA51]/40'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 aria-label="Next project"
