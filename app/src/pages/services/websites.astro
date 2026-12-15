@@ -15,6 +15,7 @@ import sculptivatedPhone from '../../assets/websites/sculptivated-phone.png';
 import vjdizzPhone from '../../assets/websites/vjdizz-phone.png';
 import { galleryImageSize, type ImageSize } from '../../lib/galleryImage';
 import {
+import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
   galleryLinkText,
   getSiteContent,
   websitesFaqs,
@@ -112,8 +113,6 @@ const STEPS = [
 const h2 = 'text-[32px] font-black leading-[1.15] tracking-tight min-[860px]:text-[44px]';
 const greenButton =
   'inline-flex min-h-12 items-center justify-center rounded-full bg-[#56AA51] px-7 text-base font-semibold text-[#03253B] transition hover:bg-[#4E9C49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
-const PHONE_DISPLAY = '(407) 270-1023';
-const PHONE_HREF = 'tel:+14072701023';
 ---
 
 <Layout
@@ -346,7 +345,7 @@ const PHONE_HREF = 'tel:+14072701023';
                 rel="noopener noreferrer"
                 class="mt-8 inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-[#0C7684] underline underline-offset-4 hover:text-[#0A6470] dark:text-[#56AA51] dark:hover:text-[#56AA51]"
               >
-                Visit the live site <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
+                Visit live site <ArrowUpRight size={18} weight="regular" aria-hidden="true" />
                 <span class="sr-only">(opens in a new tab)</span>
               </a>
             </article>

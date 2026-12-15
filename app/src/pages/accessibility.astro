@@ -4,6 +4,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/Logo-Removed-Background.svg';
+import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const LAST_REVIEWED = 'August 21, 2026';
 ---
@@ -119,7 +120,7 @@ const LAST_REVIEWED = 'August 21, 2026';
                   Email: <a href="mailto:hello@smgdigitalsolutions.com">hello@smgdigitalsolutions.com</a>
                 </li>
                 <li>
-                  Phone: <a href="tel:407-270-1023">407-270-1023</a>
+                  Phone: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
                 </li>
               </ul>
               <p class="mt-3">We try to respond to accessibility feedback within a few business days.</p>
