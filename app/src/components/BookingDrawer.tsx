@@ -54,9 +54,16 @@ const OPEN_EVENT = 'smg:open-booking-drawer';
  * (PricingPlans, AuditOffers, ...) trigger it without each
  * needing its own copy of the drawer or a shared React context that would
  * have to span separate hydration roots.
+ *
+ * The drawer loads when the page is idle, so a click before then waits for it
+ * (up to 5 seconds) instead of doing nothing.
  */
-export function openBookingDrawer(payload: BookingDrawerPayload = {}) {
+export function openBookingDrawer(payload: BookingDrawerPayload = {}, waitedMs = 0) {
   if (typeof window === 'undefined') return;
+  if (document.documentElement.dataset.bookingDrawerReady !== 'true') {
+    if (waitedMs < 5000) window.setTimeout(() => openBookingDrawer(payload, waitedMs + 100), 100);
+    return;
+  }
   window.dispatchEvent(new CustomEvent<BookingDrawerPayload>(OPEN_EVENT, { detail: payload }));
 }
 

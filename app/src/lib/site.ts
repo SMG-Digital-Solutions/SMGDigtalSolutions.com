@@ -12,3 +12,6 @@ export const PHONE_DISPLAY = PHONE_E164.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '(
 
 /** "tel:+13213708255" */
 export const PHONE_HREF = `tel:${PHONE_E164}`;
+
+/** The public business email. */
+export const EMAIL = 'hello@smgdigitalsolutions.com';

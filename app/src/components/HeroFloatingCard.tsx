@@ -26,7 +26,8 @@ export default function HeroFloatingCard() {
           </div>
 
           <div className="flex-1">
-            <h3 className="text-sm font-bold text-[#121212] dark:text-white">AI-assisted, designer-finished</h3>
+            {/* Not a heading: it comes right after the page's h1, where an h3 would skip a level. */}
+            <p className="text-sm font-bold text-[#121212] dark:text-white">AI-assisted, designer-finished</p>
             <p className="mt-1 text-xs leading-5 text-[#4b5563] dark:text-white/70">
               Built fast with AI, then refined and checked by hand.
             </p>
