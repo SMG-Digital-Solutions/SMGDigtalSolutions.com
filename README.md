@@ -31,7 +31,7 @@ We don't just build websites; we build **tools for growth**. By focusing on site
 
 ## 📬 Contact
 *   **Website:** [https://smgdigitalsolutions.com](https://smgdigitalsolutions.com)
-*   **Business Email:** hello@smgdigitalsolutions.com
+*   **Business Email:** shown on the website (set in one place: `app/src/lib/site.ts`)
 *   **Phone Number:** shown on the website (set in one place: `app/src/lib/site.ts`)
 
 ---

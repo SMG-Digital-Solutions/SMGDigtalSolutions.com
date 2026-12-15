@@ -13,5 +13,15 @@ export const PHONE_DISPLAY = PHONE_E164.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '(
 /** "tel:+13213708255" */
 export const PHONE_HREF = `tel:${PHONE_E164}`;
 
-/** The public business email. */
-export const EMAIL = 'hello@smgdigitalsolutions.com';
+/**
+ * The one place the public email is set. Every email address on the site
+ * (text, mailto: links, form error messages, structured data, llms.txt)
+ * comes from this value.
+ *
+ * TEMPORARY: this is a stand-in while hello@ has problems. When hello@ works
+ * again, change this one value to 'hello@smgdigitalsolutions.com'.
+ */
+export const EMAIL = 'smgdigitalsolutions@outlook.com';
+
+/** "mailto:smgdigitalsolutions@outlook.com" */
+export const EMAIL_HREF = `mailto:${EMAIL}`;

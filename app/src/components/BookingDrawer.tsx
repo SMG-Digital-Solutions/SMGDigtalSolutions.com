@@ -4,6 +4,7 @@ import { CalendarCheck, PaperPlaneTilt, X } from '@phosphor-icons/react';
 import FormField from './FormField';
 import FormErrorMessage from './FormErrorMessage';
 import { submitLead } from '../lib/leadsApi';
+import { EMAIL } from '../lib/site';
 
 export interface BookingDrawerPayload {
   context?: string;
@@ -39,7 +40,7 @@ interface BookingFormData {
 
 const EMPTY_FORM: BookingFormData = { name: '', email: '', phone: '', notes: '' };
 const GENERIC_ERROR_MESSAGE =
-  "We couldn't send your request. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
+  `We couldn't send your request. Please try again, or email us directly at ${EMAIL}.`;
 
 /** Elements a focus trap should consider "tabbable". */
 const FOCUSABLE_SELECTOR =

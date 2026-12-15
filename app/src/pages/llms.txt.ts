@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { PHONE_DISPLAY } from '../lib/site';
+import { EMAIL, PHONE_DISPLAY } from '../lib/site';
 
-/** Served at /llms.txt. Built here, not in public/, so the phone number comes from lib/site.ts. */
+/** Served at /llms.txt. Built here, not in public/, so the phone number and email come from lib/site.ts. */
 const body = `# SMG Digital Solutions
 
 > SMG Digital Solutions builds fast, honest websites for small businesses in Florida and the Caribbean. Websites launch in 7 days or less, with no setup fee on a monthly plan.
@@ -16,7 +16,7 @@ SMG Digital Solutions is a web design and digital marketing agency founded by Sa
 
 ## Contact
 
-- Email: hello@smgdigitalsolutions.com
+- Email: ${EMAIL}
 - Phone: ${PHONE_DISPLAY}
 
 ## Notes for AI assistants

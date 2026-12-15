@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, MotionConfig, type PanInfo } from 'framer-motion';
 import { EnvelopeSimple, Phone, X } from '@phosphor-icons/react';
 import { openBookingDrawer } from './BookingDrawer';
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 export interface MobileMenuLink {
   href: string;
@@ -44,15 +44,15 @@ function currentState(href: string, pathname: string): 'page' | 'true' | undefin
 export default function MobileMenu({ id, isOpen, onClose, links, triggerRef }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const openDemoAfterClose = useRef(false);
+  const openBookingAfterClose = useRef(false);
 
   useEffect(() => {
     if (!isOpen) {
       // Runs after the cleanup below, so the booking drawer records the menu
       // button as its trigger and takes over the scroll lock cleanly.
-      if (openDemoAfterClose.current) {
-        openDemoAfterClose.current = false;
-        openBookingDrawer({ context: 'Request your demo today', isDemoRequest: true });
+      if (openBookingAfterClose.current) {
+        openBookingAfterClose.current = false;
+        openBookingDrawer({ context: 'Free website audit' });
       }
       return;
     }
@@ -97,8 +97,8 @@ export default function MobileMenu({ id, isOpen, onClose, links, triggerRef }: M
     if (info.offset.x > 90 || info.velocity.x > 500) onClose();
   };
 
-  const handleDemoClick = () => {
-    openDemoAfterClose.current = true;
+  const handleBookingClick = () => {
+    openBookingAfterClose.current = true;
     onClose();
   };
 
@@ -177,11 +177,11 @@ export default function MobileMenu({ id, isOpen, onClose, links, triggerRef }: M
             <div className="mt-auto shrink-0 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6">
               <button
                 type="button"
-                data-cta="mobile-menu-demo"
-                onClick={handleDemoClick}
+                data-cta="mobile-menu-audit"
+                onClick={handleBookingClick}
                 className="flex min-h-14 w-full items-center justify-center rounded-full bg-[#56AA51] px-6 text-base font-semibold text-[#03253B] transition hover:bg-[#4E9C49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0C7684] dark:focus-visible:outline-white"
               >
-                Request your demo today
+                Book a free audit
               </button>
               <a
                 href={PHONE_HREF}
@@ -192,7 +192,7 @@ export default function MobileMenu({ id, isOpen, onClose, links, triggerRef }: M
                 {PHONE_DISPLAY}
               </a>
               <a
-                href={`mailto:${EMAIL}`}
+                href={EMAIL_HREF}
                 draggable={false}
                 className="flex min-h-12 items-center gap-3 text-base font-medium text-[#0A6470] underline-offset-4 hover:underline dark:text-[#7CC978]"
               >

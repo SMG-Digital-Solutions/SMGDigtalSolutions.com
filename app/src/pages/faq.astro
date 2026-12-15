@@ -11,7 +11,7 @@ import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/Logo-Removed-Background.svg';
 import { getSiteContent } from '../lib/content';
-import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const { allFaqs } = await getSiteContent();
 
@@ -67,7 +67,7 @@ const faqSchema = {
           <h2 class="text-xl font-black tracking-tight">Still have a question?</h2>
           <p class="mt-2 text-sm leading-6 text-[#4b5563] dark:text-[#d5dde4]">
             Call <a href={PHONE_HREF} class="font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">{PHONE_DISPLAY}</a>
-            or email <a href="mailto:hello@smgdigitalsolutions.com" class="font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">hello@smgdigitalsolutions.com</a>.
+            or email <a href={EMAIL_HREF} class="font-semibold text-[#0C7684] underline underline-offset-4 dark:text-[#56AA51]">{EMAIL}</a>.
           </p>
           <a
             href="/#contact"
