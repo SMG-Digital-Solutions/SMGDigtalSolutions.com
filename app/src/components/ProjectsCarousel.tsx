@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowSquareOut, CaretLeft, CaretRight, Wrench } from '@phosphor-icons/react';
 
 interface Project {
@@ -30,14 +30,17 @@ const slideVariants = {
 };
 
 /**
- * The whole screenshot, never cropped: a wide screenshot sits in a simple
- * browser frame, a tall one in a phone frame, each at its natural aspect
- * ratio inside a fixed-height neutral panel (so the page doesn't jump as
- * slides change). width/height come from the real image to avoid layout shift.
+ * The whole screenshot, never cropped, at its natural aspect ratio. A wide or
+ * square one sits in a simple browser frame, a tall one in a phone frame.
+ * Below lg a wide screenshot fills the card edge to edge; from lg it sits in a
+ * neutral panel with side padding that keeps the arrows clear of the image.
+ * width/height come from the real image to avoid layout shift.
  */
 function ProjectShot({ project }: { project: Project }) {
-  const hasSize = project.imageWidth !== null && project.imageHeight !== null;
-  const portrait = hasSize && project.imageHeight! > project.imageWidth!;
+  const ratio = project.imageWidth && project.imageHeight ? project.imageWidth / project.imageHeight : null;
+  const portrait = ratio !== null && ratio < 1;
+  // A square screenshot at full width would fill a whole tablet screen.
+  const squarish = ratio !== null && ratio >= 1 && ratio < 1.2;
   const img = (
     <img
       src={project.image}
@@ -46,18 +49,25 @@ function ProjectShot({ project }: { project: Project }) {
       height={project.imageHeight ?? undefined}
       loading="lazy"
       decoding="async"
-      className={`block h-auto w-auto max-w-full object-contain ${
-        portrait ? 'max-h-[calc(var(--shot-h)-2.5rem)] rounded-[1.1rem] sm:max-h-[calc(var(--shot-h)-4rem)]' : 'max-h-[calc(var(--shot-h)-3rem)] sm:max-h-[calc(var(--shot-h)-4.5rem)]'
+      className={`block h-auto max-w-full object-contain ${
+        portrait
+          ? 'max-h-[24rem] w-auto rounded-[1.1rem] lg:max-h-[30rem]'
+          : `w-full lg:max-h-[30rem] lg:w-auto ${squarish ? 'sm:max-h-[30rem] sm:w-auto' : ''}`
       }`}
     />
   );
 
   return (
-    <div className="flex h-[var(--shot-h)] items-center justify-center bg-[#E9EEF2] p-3 [--shot-h:240px] dark:bg-[#0b1824] sm:p-6 sm:[--shot-h:380px] lg:h-full lg:min-h-[var(--shot-h)] lg:[--shot-h:440px]">
+    <div
+      data-shot-panel
+      className={`flex items-center justify-center bg-[#E9EEF2] dark:bg-[#0b1824] lg:px-8 lg:py-6 ${portrait ? 'p-5' : ''}`}
+    >
       {portrait ? (
-        <div className="max-h-full rounded-[1.6rem] bg-[#1C1F24] p-1.5 shadow-lg">{img}</div>
+        <div className="rounded-[1.6rem] bg-[#1C1F24] p-1.5 shadow-lg">{img}</div>
       ) : (
-        <div className="max-h-full max-w-full overflow-hidden rounded-xl bg-[#1C1F24] shadow-lg">
+        <div
+          className={`max-w-full overflow-hidden bg-[#1C1F24] lg:w-auto lg:rounded-xl lg:shadow-lg ${squarish ? 'w-full sm:w-auto' : 'w-full'}`}
+        >
           <div className="flex h-6 items-center gap-1.5 px-3" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-white/25" />
             <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -76,6 +86,10 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
   // Reactive: updates immediately if the visitor changes their OS motion
   // preference while the page is open, unlike a one-time matchMedia check.
   const prefersReducedMotion = useReducedMotion();
+  // Slides differ in height, so only advance while the carousel is on screen:
+  // otherwise it would move the page under someone reading another section.
+  const regionRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(regionRef, { amount: 0.3 });
 
   const goTo = useCallback(
     (nextIndex: number, dir: number) => {
@@ -87,18 +101,19 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
   // Auto-advance is a motion effect in its own right (WCAG 2.2.2 Pause, Stop,
   // Hide), so it stays off whenever the slide transition itself is disabled.
   useEffect(() => {
-    if (isPaused || prefersReducedMotion || projects.length <= 1) return;
+    if (isPaused || !inView || prefersReducedMotion || projects.length <= 1) return;
     const timer = setInterval(() => {
       setSlide(([current]) => [(current + 1) % projects.length, 1]);
     }, intervalMs);
     return () => clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, intervalMs, projects.length]);
+  }, [isPaused, inView, prefersReducedMotion, intervalMs, projects.length]);
 
   const project = projects[index];
 
   return (
     <MotionConfig reducedMotion="user">
       <div
+        ref={regionRef}
         role="region"
         aria-roledescription="carousel"
         aria-label="Project gallery"
@@ -122,10 +137,10 @@ export default function ProjectsCarousel({ projects, intervalMs = 6000 }: Projec
               aria-label={`${index + 1} of ${projects.length}`}
               className="overflow-hidden rounded-[1.5rem] border border-black/10 bg-[#f9fbfc] shadow-sm dark:border-white/10 dark:bg-[#112638]"
             >
-              <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
+              <div className="grid gap-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <ProjectShot project={project} />
 
-                <div className="flex flex-col gap-5 p-6">
+                <div className="flex flex-col justify-center gap-5 p-6 lg:py-8 lg:pr-10">
                   <div className="space-y-2">
                     <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0C7684] dark:text-[#56AA51]">
                       <Wrench size={14} weight="bold" aria-hidden="true" />
