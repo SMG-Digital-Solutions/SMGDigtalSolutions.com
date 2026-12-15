@@ -11,7 +11,7 @@
 import { Image } from 'astro:assets';
 import { InstagramLogo, LinkedinLogo, FacebookLogo } from '@phosphor-icons/react';
 import logo from '../assets/Logo-Removed-Background.svg';
-import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 ---
 
 <footer class="bg-[#0A1419] dark:bg-[#0A1419] text-white">
@@ -47,7 +47,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
         </nav>
         <div class="space-y-2 text-sm">
           <a href={PHONE_HREF} class="block text-white/80 transition hover:text-[#56AA51]">{PHONE_DISPLAY}</a>
-          <a href="mailto:hello@smgdigitalsolutions.com" class="block text-white/80 transition hover:text-[#56AA51]">hello@smgdigitalsolutions.com</a>
+          <a href={EMAIL_HREF} class="block text-white/80 transition hover:text-[#56AA51]">{EMAIL}</a>
         </div>
       </div>
     </div>

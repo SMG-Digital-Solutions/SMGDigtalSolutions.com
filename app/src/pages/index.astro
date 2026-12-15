@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Gauge, MagnifyingGlass, ShieldCheck } from '@phosphor-icons/react';
-import DemoButton from '../components/DemoButton';
+import AuditButton from '../components/AuditButton';
 import HeroFloatingCard from '../components/HeroFloatingCard';
 import TypedHeadline from '../components/TypedHeadline';
 import ContactForm from '../components/ContactForm';
@@ -83,7 +83,7 @@ const clientLogos = [
                 </p>
               </div>
               <div class="hero-stagger-2 flex flex-wrap items-center gap-3">
-                <DemoButton client:visible />
+                <AuditButton client:visible />
               </div>
               <!-- Core growth outcome chips removed per user request -->
             </div>
@@ -201,9 +201,9 @@ const clientLogos = [
         <div class="rounded-[2rem] border border-black/10 bg-white/80 p-8 text-center shadow-sm backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/70">
           <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0C7684] dark:text-[#56AA51]">Ready to launch</p>
           <h2 id="final-cta-heading" class="mt-3 text-3xl font-black tracking-tight text-[#121212] dark:text-[#F7F7F7]">Let’s turn your next customer visit into a booked conversation.</h2>
-          <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#4b5563] dark:text-[#d5dde4]">Click the button below to request a demo and start the conversation with a team that builds for speed, clarity, and revenue.</p>
+          <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#4b5563] dark:text-[#d5dde4]">Click the button below to book a free audit and start the conversation with a team that builds for speed, clarity, and revenue.</p>
           <div class="mt-8 flex justify-center">
-            <DemoButton client:idle />
+            <AuditButton client:idle />
           </div>
         </div>
       </section>

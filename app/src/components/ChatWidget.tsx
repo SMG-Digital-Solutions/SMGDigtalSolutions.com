@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { ChatCircleDots, X, PaperPlaneRight, UserCircle } from '@phosphor-icons/react';
 import { sendChatMessage } from '../lib/chatApi';
+import { EMAIL } from '../lib/site';
 
 interface ChatMessage {
   role: 'VISITOR' | 'ASSISTANT';
@@ -14,7 +15,7 @@ const GREETING: ChatMessage = {
   role: 'ASSISTANT',
   content: "Hi! I'm an AI assistant for SMG Digital Solutions — ask me about our services, pricing, or process, or click \"Talk to a person\" any time.",
 };
-const GENERIC_ERROR_MESSAGE = "Something went wrong sending that. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
+const GENERIC_ERROR_MESSAGE = `Something went wrong sending that. Please try again, or email us directly at ${EMAIL}.`;
 
 function readSessionValue(key: string): string | null {
   try {

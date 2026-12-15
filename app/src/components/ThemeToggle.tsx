@@ -69,7 +69,7 @@ export default function ThemeToggle() {
       <motion.button
         type="button"
         onClick={toggleTheme}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
         aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         aria-pressed={theme === 'dark'}
         animate={{ rotate: theme === 'dark' ? 180 : 0 }}

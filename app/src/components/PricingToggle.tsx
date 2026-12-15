@@ -43,10 +43,10 @@ export default function PricingToggle({ value, onChange, options }: PricingToggl
                 <motion.span
                   layoutId="pricing-toggle-pill"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-[#0C7684] dark:bg-[#56AA51]"
+                  className="absolute inset-0 rounded-full bg-[#0C7684] dark:bg-[#56AA51]"
                 />
               )}
-              {option.label}
+              <span className="relative">{option.label}</span>
             </button>
           );
         })}

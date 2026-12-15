@@ -5,8 +5,9 @@ import FormField from './FormField';
 import FormErrorMessage from './FormErrorMessage';
 import { submitSignup } from '../lib/subscribeApi';
 import type { SignupFormContent } from '../lib/content';
+import { EMAIL } from '../lib/site';
 
-const GENERIC_ERROR_MESSAGE = "We couldn't sign you up. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
+const GENERIC_ERROR_MESSAGE = `We couldn't sign you up. Please try again, or email us directly at ${EMAIL}.`;
 
 /** Elements a focus trap should consider "tabbable" — same list as BookingDrawer's. */
 const FOCUSABLE_SELECTOR =

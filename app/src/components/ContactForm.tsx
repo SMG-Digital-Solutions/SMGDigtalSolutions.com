@@ -2,9 +2,10 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, CheckCircle } from '@phosphor-icons/react';
 import FormErrorMessage from './FormErrorMessage';
 import { submitLead } from '../lib/leadsApi';
+import { EMAIL } from '../lib/site';
 
 const GENERIC_ERROR_MESSAGE =
-  "We couldn't send your answers. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
+  `We couldn't send your answers. Please try again, or email us directly at ${EMAIL}.`;
 
 // Answer lists for the tap questions. The first two mirror what the site
 // actually offers (websites, Google profile fixes, business email, care

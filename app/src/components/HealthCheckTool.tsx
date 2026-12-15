@@ -4,9 +4,10 @@ import FormField from './FormField';
 import FormErrorMessage from './FormErrorMessage';
 import { submitAuditRun, submitAuditUnlock } from '../lib/subscribeApi';
 import type { HealthCheckFormContent } from '../lib/content';
+import { EMAIL } from '../lib/site';
 
 const GENERIC_RUN_ERROR = "We couldn't run that check. Please try again in a moment.";
-const GENERIC_UNLOCK_ERROR = "We couldn't send your results. Please try again, or email us directly at hello@smgdigitalsolutions.com.";
+const GENERIC_UNLOCK_ERROR = `We couldn't send your results. Please try again, or email us directly at ${EMAIL}.`;
 
 type Step = 'url' | 'teaser' | 'sent';
 

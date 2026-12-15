@@ -529,7 +529,7 @@ const greenButton =
   const openDrawer = (waitedMs = 0) => {
     if (document.documentElement.dataset.bookingDrawerReady === 'true') {
       window.dispatchEvent(
-        new CustomEvent('smg:open-booking-drawer', { detail: { context: 'Free website audit' } }),
+        new CustomEvent('smg:open-booking-drawer', { detail: { context: 'Free website audit', isAuditRequest: true } }),
       );
     } else if (waitedMs < 5000) {
       setTimeout(() => openDrawer(waitedMs + 100), 100);

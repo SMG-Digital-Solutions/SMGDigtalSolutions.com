@@ -9,7 +9,7 @@ import SignupPopup from '../components/SignupPopup';
 import ChatWidget from '../components/ChatWidget';
 import CookieConsent from '../components/CookieConsent';
 import { COOKIE_CONSENT_STORAGE_KEY } from '../lib/consent';
-import { PHONE_E164 } from '../lib/site';
+import { EMAIL, PHONE_E164 } from '../lib/site';
 
 const {
   title = 'SMG Digital Solutions | High-Converting Websites for Florida & the Caribbean',
@@ -46,7 +46,7 @@ const organizationSchema = {
   logo: new URL(logo.src, Astro.site).toString(),
   description: 'SMG Digital Solutions creates high-converting, high-performance websites for Florida and the Caribbean.',
   telephone: PHONE_E164,
-  email: 'hello@smgdigitalsolutions.com',
+  email: EMAIL,
   areaServed: ['Florida', 'Caribbean'],
   sameAs: [
     'https://www.instagram.com/smgdigital.solutions',

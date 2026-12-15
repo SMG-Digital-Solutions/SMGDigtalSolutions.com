@@ -1,5 +1,6 @@
-import { List, X } from '@phosphor-icons/react';
-import { useEffect, useState } from 'react';
+import { List } from '@phosphor-icons/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import MobileMenu from './MobileMenu';
 import ThemeToggle from './ThemeToggle';
 
 // Absolute `/#section` form (not a bare `#section`) so these links resolve
@@ -47,10 +48,16 @@ interface NavigationProps {
 
 export default function Navigation({ collapseBelow860 = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  // The menu renders into <body>, which only exists in the browser.
+  const [isMounted, setIsMounted] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setIsOpen(false), []);
   const breakpoint = collapseBelow860 ? 860 : 768;
   // Literal class strings so Tailwind generates them.
   const desktopOnly = collapseBelow860 ? 'hidden min-[860px]:flex' : 'hidden md:flex';
   const mobileOnly = collapseBelow860 ? 'min-[860px]:hidden' : 'md:hidden';
+
+  useEffect(() => setIsMounted(true), []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -81,34 +88,21 @@ export default function Navigation({ collapseBelow860 = false }: NavigationProps
       <div className="flex items-center gap-3">
         <ThemeToggle />
         <button
+          ref={menuButtonRef}
           type="button"
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/10 text-white shadow-sm transition hover:bg-white/12 ${mobileOnly}`}
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/10 text-white shadow-sm transition hover:bg-white/12 ${mobileOnly}`}
+          aria-label="Open navigation menu"
+          aria-haspopup="dialog"
           aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((value) => !value)}
+          aria-controls={isOpen ? 'mobile-navigation' : undefined}
+          onClick={() => setIsOpen(true)}
         >
-          {isOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
+          <List size={20} weight="bold" aria-hidden="true" />
         </button>
       </div>
 
-      {isOpen && (
-        <div
-          id="mobile-navigation"
-          className={`absolute -left-4 -right-4 top-full z-20 mt-3 w-[calc(100%+2rem)] max-w-none flex flex-col gap-3 rounded-[1.25rem] border border-black/10 bg-white/95 p-4 shadow-lg backdrop-blur dark:border-white/10 dark:bg-[#1A2B3C]/95 ${mobileOnly}`}
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="block w-full rounded-full px-5 py-3 text-center text-sm font-medium text-[#121212] transition hover:bg-black/5 dark:text-[#F7F7F7] dark:hover:bg-white/10"
-              aria-label={link.ariaLabel}
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+      {isMounted && (
+        <MobileMenu id="mobile-navigation" isOpen={isOpen} onClose={close} links={links} triggerRef={menuButtonRef} />
       )}
     </div>
   );

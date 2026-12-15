@@ -4,7 +4,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import logo from '../assets/Logo-Removed-Background.svg';
-import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const LAST_REVIEWED = 'October 28, 2026';
 ---
@@ -176,7 +176,7 @@ const LAST_REVIEWED = 'October 28, 2026';
               <p class="mt-3">Questions about this policy, or a request about your information:</p>
               <ul class="mt-3 space-y-1">
                 <li>SMG Digital Solutions</li>
-                <li>Email: <a href="mailto:hello@smgdigitalsolutions.com">hello@smgdigitalsolutions.com</a></li>
+                <li>Email: <a href={EMAIL_HREF}>{EMAIL}</a></li>
                 <li>Phone: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a></li>
               </ul>
             </section>
