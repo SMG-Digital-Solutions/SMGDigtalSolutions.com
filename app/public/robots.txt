@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /progress
 
 Sitemap: https://smgdigitalsolutions.com/sitemap-index.xml
