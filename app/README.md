@@ -44,3 +44,7 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Site content
+
+Services, add-ons, gallery, testimonials, banners, FAQs and signup forms come from the admin app's `/admin/api/content` at build time (`src/lib/content.ts`). After changing content in the admin, rebuild this site to publish it.
