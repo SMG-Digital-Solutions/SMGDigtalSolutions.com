@@ -20,6 +20,18 @@ import type { Config, Context } from "@netlify/edge-functions";
 const ADMIN_ORIGIN = "https://smgdigitalsolutionsadmin.netlify.app";
 
 /**
+ * Clients' Project dashboard pages are served by the admin app at
+ * /admin/progress/*, but clients only ever see smgdigitalsolutions.com/progress/*.
+ * The admin app writes links and cookies for /progress on the live site.
+ */
+const PUBLIC_PROGRESS = "/progress";
+const INTERNAL_PROGRESS = "/admin/progress";
+
+function isUnder(pathname: string, base: string): boolean {
+  return pathname === base || pathname.startsWith(`${base}/`);
+}
+
+/**
  * fetch() hands back an already-decompressed `response.body`, but
  * `response.headers` still reports whatever Content-Encoding the origin
  * actually sent over the wire — forwarding that header verbatim alongside
@@ -30,14 +42,30 @@ const ADMIN_ORIGIN = "https://smgdigitalsolutionsadmin.netlify.app";
  */
 const STRIPPED_RESPONSE_HEADERS = ["content-encoding", "content-length", "transfer-encoding", "connection"];
 
-export default async (request: Request, _context: Context) => {
+export default async (request: Request, context: Context) => {
   const url = new URL(request.url);
-  const target = new URL(url.pathname + url.search, ADMIN_ORIGIN);
+
+  // One public address for clients: the internal one redirects to it.
+  if (isUnder(url.pathname, INTERNAL_PROGRESS)) {
+    const publicPath = PUBLIC_PROGRESS + url.pathname.slice(INTERNAL_PROGRESS.length);
+    return Response.redirect(new URL(publicPath + url.search, url.origin), 308);
+  }
+
+  const path = isUnder(url.pathname, PUBLIC_PROGRESS)
+    ? INTERNAL_PROGRESS + url.pathname.slice(PUBLIC_PROGRESS.length)
+    : url.pathname;
+  const target = new URL(path + url.search, ADMIN_ORIGIN);
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
+
+  // The admin app limits sign-in attempts per visitor, so it needs the
+  // visitor's own address. Set here from Netlify's value, replacing any the
+  // visitor sent themselves.
+  const headers = new Headers(request.headers);
+  headers.set("x-forwarded-for", context.ip);
 
   const response = await fetch(target, {
     method: request.method,
-    headers: request.headers,
+    headers,
     // Buffered rather than streamed straight through — sidesteps any
     // runtime-specific duplex-mode requirements for streaming request
     // bodies. Fine at this scale: form submissions and the odd admin
@@ -52,12 +80,12 @@ export default async (request: Request, _context: Context) => {
     redirect: "manual",
   });
 
-  const headers = new Headers(response.headers);
-  for (const header of STRIPPED_RESPONSE_HEADERS) headers.delete(header);
+  const responseHeaders = new Headers(response.headers);
+  for (const header of STRIPPED_RESPONSE_HEADERS) responseHeaders.delete(header);
 
-  return new Response(response.body, { status: response.status, headers });
+  return new Response(response.body, { status: response.status, headers: responseHeaders });
 };
 
 export const config: Config = {
-  path: ["/admin", "/admin/*"],
+  path: ["/admin", "/admin/*", "/progress", "/progress/*"],
 };
